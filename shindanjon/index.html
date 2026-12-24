@@ -446,6 +446,37 @@ main{gap:4px !important;padding-top:4px !important}
 .lban{top:auto !important;bottom:auto;margin-top:0}
 .lban.l,.lban.r{top:31vh !important;height:clamp(110px,20vh,170px);opacity:.95}
 .lgo span::before{content:none !important}
+
+/* 本の図鑑 */
+.zbook{position:relative;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#5a1a1a 0,#8a2a22 10px,#5a1a1a 14px,transparent 14px),linear-gradient(#6a2018,#4a120e);padding:8px 8px 8px 18px;box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 0 0 2px #C8901A;perspective:900px}
+.zpage{min-height:min(62vh,470px);background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 18px),linear-gradient(#FBF4E2,#F1E6C8);border-radius:2px 8px 8px 2px;padding:12px 12px 14px;box-shadow:inset -3px 0 0 #e2d4b0,inset -6px 0 0 #efe3c4;transform-origin:0 50%}
+.zfl{animation:zfl .35s ease-out}.zfr{animation:zfr .35s ease-out}
+@keyframes zfl{0%{transform:rotateY(-70deg);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes zfr{0%{transform:rotateY(40deg);opacity:.3}100%{transform:none;opacity:1}}
+.zcover{text-align:center;padding:8px 4px 10px;border-bottom:2px double #C8901A;margin-bottom:10px}
+.zct{font-family:'Dela Gothic One',sans-serif;font-size:30px;color:#7a1a12;letter-spacing:.15em}
+.zcs{font:900 10px 'M PLUS 1p',sans-serif;letter-spacing:.35em;color:#A8700E;margin:2px 0 8px}
+.zcp{font-weight:900;font-size:14px;margin-bottom:6px}.zcp b{font-family:'Dela Gothic One',sans-serif;font-size:22px;color:#7a1a12}
+.ztoc{display:flex;flex-direction:column;gap:5px}
+.ztc{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid #d8c8a0;background:rgba(255,255,255,.5);font:800 14px 'M PLUS 1p',sans-serif;color:#3a2410;text-align:left}
+.zdot{width:10px;height:10px;border-radius:50%;flex:none}.ztn{flex:1}.ztg{font-family:'Dela Gothic One',sans-serif;font-size:13px;color:#7a5a2a}
+.zph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid;padding-bottom:4px;margin-bottom:10px;font:900 16px 'M PLUS 1p',sans-serif}.zph span:last-child{font-size:12px;color:#7a5a2a}
+.zgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:78px;padding:8px 9px;border-radius:10px;border:1.5px solid #C8A860;background:linear-gradient(#fffdf5,#f6ecd2);text-align:left;font-family:'M PLUS 1p',sans-serif;color:#2a1a0a;box-shadow:0 2px 0 #c8b480}
+.zno{font-size:10px;font-weight:900;color:#A8700E}.znm{font-size:14px;font-weight:900;line-height:1.3}.zlv{font-size:10.5px;color:#7a5a2a;margin-top:auto}
+.zst{position:absolute;top:6px;right:6px;font-size:10px;font-weight:900;color:#fff;background:#C0392B;border-radius:4px;padding:0 5px;transform:rotate(8deg)}
+.zlk{background:repeating-linear-gradient(45deg,#e8dcc0 0 6px,#e2d4b4 6px 12px);border-style:dashed;color:#9a8a6a;box-shadow:none}.zlk .znm{font-size:18px;letter-spacing:.1em}
+.znav{display:flex;gap:8px;margin-top:10px}.zbtn{flex:1;font:900 15px 'M PLUS 1p',sans-serif;padding:10px 4px;border-radius:12px;border:2px solid #5a3000;background:linear-gradient(#FFE58A,#E8B040);color:#3a1a00;box-shadow:0 3px 0 #5a3000}.zbtn:disabled{opacity:.35}
+.lzrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px;font-size:11px;font-weight:900;color:#FFE7B0}.lzrow b{font-family:'Dela Gothic One',sans-serif;font-weight:400;font-size:13px;color:#FFD24A}
+.lzbar{height:7px !important;margin-top:3px !important;border:1px solid rgba(232,184,74,.5)}
+.ztoc{display:grid !important;grid-template-columns:1fr 1fr;gap:5px !important}
+.ztc{padding:7px 8px !important;font-size:12.5px !important;gap:6px !important}.ztc .ztg{font-size:11px}
+.zcover{padding:4px 4px 8px !important;margin-bottom:8px !important}.zct{font-size:26px !important}
+.fgh{grid-column:1/-1}
+.fok{grid-column:1/-1;margin-top:6px;font:900 16px 'M PLUS 1p',sans-serif;padding:10px;border-radius:12px;border:2px solid #5a3000;background:linear-gradient(#FFE58A,#E8B040);color:#3a1a00;box-shadow:0 3px 0 #5a3000}
+.llogo ruby,.lg ruby{ruby-align:center}
+.llogo rt,.lg rt{line-height:1 !important;margin-bottom:-4px;transform:translateY(5px);letter-spacing:.32em !important}
+.llogo rt{font-size:11px !important}
 </style>
 </head>
 <body>
@@ -513,7 +544,7 @@ h1{margin:0;font-family:'Yusei Magic',sans-serif;font-weight:400;font-size:23px;
 <main><div id="lobby">
 <div class="lbg"><i class="tch l"></i><i class="tch r"></i></div><div class="lban l"><svg viewBox="0 0 60 150" preserveAspectRatio="none"><defs><linearGradient id="bnV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0614"/><stop offset=".5" stop-color="#9a1428"/><stop offset="1" stop-color="#4a0614"/></linearGradient></defs><rect x="2" y="0" width="56" height="6" rx="3" fill="#E8B84A"/><path d="M6 6 H54 V128 L30 146 L6 128 Z" fill="url(#bnV)" stroke="#E8B84A" stroke-width="2.4"/><path d="M11 6 V124 L30 139 L49 124 V6" fill="none" stroke="#E8B84A" stroke-width="1" opacity=".7"/><g transform="translate(30 62)" fill="#F5C542"><path d="M-13 8 L-15 -8 L-7 -1 L0 -12 L7 -1 L15 -8 L13 8 Z"/><rect x="-13" y="10" width="26" height="4" rx="1.5"/><circle cx="-15" cy="-9" r="2.4"/><circle cx="0" cy="-13" r="2.4"/><circle cx="15" cy="-9" r="2.4"/></g><path d="M30 92 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#F5C542" opacity=".8"/></svg></div><div class="lban r"><svg viewBox="0 0 60 150" preserveAspectRatio="none"><defs><linearGradient id="bnV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0614"/><stop offset=".5" stop-color="#9a1428"/><stop offset="1" stop-color="#4a0614"/></linearGradient></defs><rect x="2" y="0" width="56" height="6" rx="3" fill="#E8B84A"/><path d="M6 6 H54 V128 L30 146 L6 128 Z" fill="url(#bnV)" stroke="#E8B84A" stroke-width="2.4"/><path d="M11 6 V124 L30 139 L49 124 V6" fill="none" stroke="#E8B84A" stroke-width="1" opacity=".7"/><g transform="translate(30 62)" fill="#F5C542"><path d="M-13 8 L-15 -8 L-7 -1 L0 -12 L7 -1 L15 -8 L13 8 Z"/><rect x="-13" y="10" width="26" height="4" rx="1.5"/><circle cx="-15" cy="-9" r="2.4"/><circle cx="0" cy="-13" r="2.4"/><circle cx="15" cy="-9" r="2.4"/></g><path d="M30 92 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#F5C542" opacity=".8"/></svg></div><div class="lframe"></div><div class="lchand"></div>
 <div class="ltop"><div class="llogo"><ruby>診断<rt>シンダン</rt></ruby>ジョン</div><button class="lsnd" id="lSnd">♪ ON</button></div>
-<div class="lprof"><div class="lph"><button class="lnm" id="lNm"><span id="lNmT">名前を決める</span> ✎</button><div class="lrank" id="lRank">見習い</div></div><div class="lst"><span>プレイ<b id="lPlay">0</b></span><span>討伐<b id="lKill">0</b></span><span>図鑑<b id="lZk">0/390</b></span><span>TAベスト<b id="lBest">0</b></span></div><div class="lzbar"><i id="lZbar"></i></div></div>
+<div class="lprof"><div class="lph"><button class="lnm" id="lNm"><span id="lNmT">名前を決める</span> ✎</button><div class="lrank" id="lRank">見習い</div></div><div class="lst"><span>プレイ<b id="lPlay">0</b></span><span>討伐<b id="lKill">0</b></span><span>図鑑<b id="lZk">0/390</b></span><span>TAベスト<b id="lBest">0</b></span></div><div class="lzrow"><span>📖 図鑑の達成率</span><b id="lZpct">0%</b></div><div class="lzbar"><i id="lZbar"></i></div></div>
 <div class="lstage"><div class="lcarpet"></div><div class="ltag"><span>今日の強敵</span></div><div class="lmon" id="lMon"></div><div class="lped"></div><div class="lname" id="lName"></div></div>
 <button class="lgo" id="lGo"><span>⚔ 出撃する</span><small>分野とモードを選ぶ</small></button>
 <div class="lrow2"><button class="lsub2" id="lZkB">📖 図鑑</button><button class="lsub2" id="lHelp">❓ 遊び方</button><button class="lsub2" id="lNext">🔄 強敵を変える</button></div><button class="lrank2" id="lRk">🏆 みんなのランキング</button><button class="lins" id="lIns" hidden>📲 ホーム画面に追加する</button>
@@ -2825,7 +2856,8 @@ function nextMission(){
 }
 let FIELD=(()=>{try{return localStorage.getItem('sh-field')||'all'}catch(e){return 'all'}})();
 const fieldOfM=i=>{const y=Y.find(y=>y[0]===M[i][0]);return y?y[1]:''};
-const deckFor=f=>M.map((_,i)=>i).filter(i=>{const g=fieldOfM(i);return f==='all'||(f==='gi'?'ulkt'.includes(g)&&g.length===1:g===f)});
+const fMatch=(f,g)=>f==='all'||(f==='gi'?'ulkt'.includes(g)&&g.length===1:g===f);
+const deckFor=f=>{const fs=String(f||'all').split('+');return M.map((_,i)=>i).filter(i=>{const g=fieldOfM(i);return fs.some(x=>fMatch(x,g))})};
 function newGame(){
   balls=[];chain=[];glow=null;deck=shuf(deckFor(FIELD));
   st={life:LIFE_MAX,atk:0,chainN:0,lastHit:0,chainBest:0,score:0,time:TIME,made:[],combo:0,gauge:0,fever:0,running:false,same:0,m:-1,mt:0,hint:0,miss:0,plantAt:0,check:0,last:''};
@@ -3079,7 +3111,7 @@ function showEnd(){
   review=shuf(uniq.slice()).slice(0,3);rq=0;
   const cnt=i=>st.made.filter(x=>x===i).length;
   let rec='';if(st.mode==='ta'){const b=getBest(),sc=Math.round(st.score);if(sc>b){try{localStorage.setItem('sh-best',sc)}catch(e){}rec='<div style="text-align:center"><span class="stamp" style="font-size:18px">自己ベスト更新！</span></div>'}else rec=`<div style="text-align:center">自己ベスト ${b.toLocaleString()}点</div>`;const bl=$('bestLine');bl.textContent='タイムアタック自己ベスト '+Math.max(b,sc).toLocaleString()+'点';setTimeout(showBest,0)}
-  if(st.mode==='ta'){RK.score=Math.round(st.score);RK.field=FIELD;RK.sent=false;RK.skip=false;rec+=rkBox()}
+  if(st.mode==='ta'){RK.score=Math.round(st.score);RK.field=FIELD.includes('+')?'mix':FIELD;RK.sent=false;RK.skip=false;rec+=rkBox()}
   open(`<div style="text-align:center;font-size:14px">${st.dead?'<span style="color:var(--red);font-weight:900">力尽きた… ゲームオーバー</span>':st.mode==='ta'?'タイムアップ！':deck.length?'おつかれさま':'全'+M.length+'問 おわり！'}</div><div class="big">${st.mode==='study'?new Set(st.made).size+'体 完治':Math.round(st.score).toLocaleString()+'点'}</div>${rec}
 <div style="text-align:center">クリアした指令 ${st.made.length}・最大${st.chainBest||0}連鎖・ミス ${st.miss}回</div>
 ${uniq.length?uniq.map(i=>`<div class="res"><span>${yiBtn(i)}</span><span>${hn(Y[i])}</span></div>`).join(''):'<div style="text-align:center">指令はまだクリアできませんでした。ヒントを見ながらもう一度。</div>'}
@@ -3104,20 +3136,41 @@ function answer(k){
 }
 function showFinal(){
   open(`<div style="text-align:center;font-size:14px">最終スコア</div><div class="big">${Math.round(st.score).toLocaleString()}点</div>
-<div style="text-align:center">図鑑 ${Y.filter(y=>ZK[y[0]]).length} / ${Y.length}疾患</div>
-<button class="cbtn paper" id="again">もう一回</button><button class="cbtn paper ghost" id="zk2">図鑑を見る</button>`);
+<div style="text-align:center">図鑑 ${Yu().filter(y=>ZK[y[0]]).length} / ${Yu().length}疾患</div>
+<button class="cbtn paper" id="again">もう一回</button><button class="cbtn paper ghost" id="zk2">📖 図鑑を見る</button><button class="cbtn paper ghost" id="toLobby">🏰 ロビーへ戻る</button>`);
 }
+let YU0=null;const Yu=()=>YU0||(YU0=(()=>{const u=new Set(M.map(m=>m[0]));return Y.filter(y=>u.has(y[0]))})());
+const ZB={ch:-1,pg:0,from:'close',dir:0};
+function zkChapters(){const G={u:'消化器（上部消化管）',l:'消化器（下部消化管）',k:'消化器（肝臓）',t:'消化器（胆道・膵臓）'};for(const f of FIELDS)if(Y.some(y=>y[1]===f[0]))G[f[0]]=f[2];const U=new Set(Yu().map(y=>y[0]));return Object.keys(G).filter(k=>S[k]&&Y.some(y=>y[1]===k)).map(k=>({k,n:G[k],ys:Y.map((y,i)=>[y,i]).filter(a=>a[0][1]===k&&U.has(a[0][0]))}))}
+const ZPER=8;
 function showZukan(){
-  const got=Y.filter(y=>ZK[y[0]]).length,qok=Y.filter(y=>ZK[y[0]]&&ZK[y[0]].q).length;
-  const G={u:'消化器（上部消化管）',l:'消化器（下部消化管）',k:'消化器（肝臓）',t:'消化器（胆道・膵臓）'};for(const f of FIELDS)if(Y.some(y=>y[1]===f[0]))G[f[0]]=f[2];
-  open(`<div class="mid">疾患図鑑</div>
-<div style="display:flex;justify-content:space-between;font-weight:900"><span>${got} / ${Y.length}疾患</span><span>クイズ正解 ${qok}疾患</span></div>
-<div class="bar"><i style="width:${Math.round(got/Y.length*100)}%"></i></div>`+
-  Object.keys(G).map(sx=>`<div class="mid" style="font-size:19px;margin-top:6px;color:${S[sx].c}">${G[sx]}</div>`+Y.filter(y=>y[1]===sx).map(y=>{const z=ZK[y[0]];
-    return z?`<div class="lrow"><div class="hd"><span>${esc(y[4])}${z.q?' <span class="stamp">正解</span>':''}</span><span>${hn(y)}</span></div><div class="tl">${y[3].map(tb).join('')}</div><details><summary>${esc(y[4])}（くわしい解説）</summary><p>${esc(y[5])}</p>${detail(y[0])}</details></div>`
-    :`<div class="lrow zn"><div class="hd"><span>？？？</span><span>${hn(y)}</span></div><div style="font-size:13px">まだ倒していません。</div></div>`}).join('')).join('')+
-  `<button class="cbtn paper ghost" id="close">閉じる</button>`);
+  const CH=zkChapters(),YY=Yu(),got=YY.filter(y=>ZK[y[0]]).length,qok=YY.filter(y=>ZK[y[0]]&&ZK[y[0]].q).length;
+  const anim=ZB.dir>0?' zfl':ZB.dir<0?' zfr':'';ZB.dir=0;
+  let page;
+  if(ZB.ch<0){
+    page=`<div class="zcover"><div class="zct">疾患図鑑</div><div class="zcs">DIAGNOSIS ENCYCLOPEDIA</div><div class="zcp"><b>${got}</b> / ${YY.length}疾患　クイズ正解 ${qok}</div><div class="bar"><i style="width:${Math.round(got/YY.length*100)}%"></i></div></div>
+<div class="ztoc">${CH.map((c,ci)=>{const g=c.ys.filter(a=>ZK[a[0][0]]).length;return `<button class="ztc" data-zch="${ci}"><span class="zdot" style="background:${S[c.k].c}"></span><span class="ztn">${esc(c.n)}</span><span class="ztg">${g}/${c.ys.length}</span></button>`}).join('')}</div>`;
+  }else{
+    const c=CH[ZB.ch],np=Math.ceil(c.ys.length/ZPER);ZB.pg=Math.max(0,Math.min(np-1,ZB.pg));
+    const items=c.ys.slice(ZB.pg*ZPER,ZB.pg*ZPER+ZPER);
+    page=`<div class="zph" style="border-color:${S[c.k].c}"><span style="color:${S[c.k].c}">${esc(c.n)}</span><span>${ZB.pg+1} / ${np}</span></div>
+<div class="zgrid">${items.map(([y,yi],n)=>{const z=ZK[y[0]],no=ZB.pg*ZPER+n+1;return z?`<button class="zc" data-zy="${yi}"><span class="zno">No.${no}</span><span class="znm">${esc(y[4])}</span><span class="zlv">${hn(y)}</span>${z.q?'<span class="zst">正解</span>':''}</button>`:`<div class="zc zlk"><span class="zno">No.${no}</span><span class="znm">？？？</span><span class="zlv">まだ倒していない</span></div>`}).join('')}</div>`;
+  }
+  const atFirst=ZB.ch<0,atLast=ZB.ch>=0&&ZB.ch===CH.length-1&&ZB.pg>=Math.ceil(CH[ZB.ch].ys.length/ZPER)-1;
+  open(`<div class="zbook"><div class="zpage${anim}">${page}</div></div>
+<div class="znav"><button class="zbtn" id="zPrev"${atFirst?' disabled':''}>◀ 前</button><button class="zbtn" id="zToc"${atFirst?' disabled':''}>目次</button><button class="zbtn" id="zNext"${atLast?' disabled':''}>次 ▶</button></div>
+<button class="cbtn paper ghost" id="zBack">◀ 戻る</button>`);
 }
+function zkMove(d){const CH=zkChapters();
+  if(d>0){if(ZB.ch<0){ZB.ch=0;ZB.pg=0}else{const np=Math.ceil(CH[ZB.ch].ys.length/ZPER);if(ZB.pg<np-1)ZB.pg++;else if(ZB.ch<CH.length-1){ZB.ch++;ZB.pg=0}else return}}
+  else{if(ZB.ch<0)return;if(ZB.pg>0)ZB.pg--;else if(ZB.ch>0){ZB.ch--;ZB.pg=Math.ceil(CH[ZB.ch].ys.length/ZPER)-1}else{ZB.ch=-1}}
+  ZB.dir=d;try{sfx('pick')}catch(e){}showZukan()}
+function zkBack(){const f=ZB.from;ZB.from='close';if(f==='final'){showFinal();return}$('ov').hidden=true;if(st&&!st.running&&$('startBox').hidden)goMenu()}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#zPrev,#zNext,#zToc,#zBack,.ztc,.zc[data-zy]');if(!t)return;
+  if(t.id==='zPrev')zkMove(-1);else if(t.id==='zNext')zkMove(1);else if(t.id==='zToc'){ZB.ch=-1;ZB.dir=-1;showZukan()}else if(t.id==='zBack')zkBack();
+  else if(t.classList.contains('ztc')){ZB.ch=+t.dataset.zch;ZB.pg=0;ZB.dir=1;showZukan()}
+  else if(t.dataset.zy){prevBox=$('box').innerHTML;showYakuInfo(+t.dataset.zy,true)}});
+(()=>{let x0=null;document.addEventListener('touchstart',e=>{x0=$('box')&&e.target.closest&&e.target.closest('.zbook')?e.touches[0].clientX:null},{passive:true});document.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)zkMove(dx<0?1:-1)},{passive:true})})();
 function showHelp(){
   open(`<div class="mid">ルール</div><div class="rules">
 <p>あなたは医者の卵。病気が<b>臓器の姿をした悪魔</b>として現れます（心筋梗塞なら悪そうな心臓、胃癌なら悪そうな胃）。</p>
@@ -3140,7 +3193,7 @@ function startGame(m){try{localStorage.setItem('sh-plays',(+localStorage.getItem
 
 /* みんなのランキング（タイムアタック） */
 const RK={api:'https://shindanjon.sotaro-shiraki.workers.dev/',score:0,field:'all',sent:false};
-const fName=f=>{if(f==='all')return '全部まぜる';const x=FIELDS.find(z=>z[0]===f);return x?x[2]:f};
+const fName=f=>{if(f==='all')return '全部まぜる';if(f==='mix')return '複数分野ミックス';const x=FIELDS.find(z=>z[0]===f);return x?x[2]:f};
 const getNick=()=>{try{return localStorage.getItem('sh-nick')||''}catch(e){return ''}};
 function rkBox(){return `<div class="rkbox" id="rkbox"><div class="rkt">🏆 ランキングに登録</div><div class="rks">${esc(fName(RK.field))}・タイムアタック<br><b>${RK.score.toLocaleString()}点</b></div><div class="rkr"><input id="rkName" maxlength="10" placeholder="ニックネーム（10文字まで）" value="${esc(getNick())}" autocomplete="off"><button id="rkSend" class="rkb">🏆 ランキングに登録する</button></div><div id="rkMsg" class="rkm"></div><div class="rknote">※ランキングに入るのはタイムアタックの点数だけです。このあとの復習クイズの点数は反映されません。</div></div>`}
 function rkRows(list,me){if(!list.length)return '<div class="rkm">まだ誰も登録していません。1位を取るチャンス！</div>';
@@ -3154,8 +3207,8 @@ async function rkSend(){if(RK.sent)return;const inp=$('rkName'),msg=$('rkMsg');c
     if(!r.ok){msg.innerHTML=r.status===403?'ここからは登録できません。<a href="https://kingrendez.github.io/shindanjon/" target="_blank" rel="noopener">公開版</a>で遊ぶと登録できます':'登録できませんでした';$('rkSend').disabled=false;return}
     RK.sent=true;if($('rkCf'))$('rkCf').remove();msg.innerHTML=(d.rank?`<span class="rkrank">${d.rank}位</span> に入りました！`:'登録しました（100位圏外）')+rkRows(d.list.slice(0,10),{name,score:RK.score});
   }catch(e){msg.textContent='通信できませんでした。電波のいい所でもう一度';$('rkSend').disabled=false}}
-async function showRanking(f){f=f||(FIELD||'all');
-  const opts=[['all','全部まぜる'],...FIELDS.map(x=>[x[0],x[2]])].map(([k,n])=>`<option value="${k}"${k===f?' selected':''}>${esc(n)}</option>`).join('');
+async function showRanking(f){f=f||((FIELD||'all').includes('+')?'mix':(FIELD||'all'));
+  const opts=[['all','全部まぜる'],['gi','消化器'],...FIELDS.map(x=>[x[0],x[2]]),['mix','複数分野ミックス']].map(([k,n])=>`<option value="${k}"${k===f?' selected':''}>${esc(n)}</option>`).join('');
   open(`<div class="big" style="font-size:26px">🏆 ランキング</div><div class="rks" style="text-align:center;color:#6a5a7a">タイムアタック（60秒）の上位50人</div><select id="rkSel" class="rksel">${opts}</select><div id="rkList" class="rkm">読み込み中…</div><button class="cbtn paper" id="close">閉じる</button>`);
   $('rkSel').addEventListener('change',e=>showRanking(e.target.value));
   try{const r=await fetch(RK.api+'?mode=ta&field='+encodeURIComponent(f));const d=await r.json();const el=$('rkList');if(el)el.innerHTML=rkRows(d.list||[],{name:getNick(),score:-1}).replace(/class=""/g,'')}
@@ -3212,9 +3265,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nmIn'
 const RANKS=[[0,'見習い医学生'],[20,'研修医'],[80,'専攻医'],[180,'指導医'],[300,'伝説の名医']];
 let LM=-1;function pickBoss(){const ids=M.map((m,i)=>i).filter(i=>{try{return BOSS(Y[yOf(i)])}catch(e){return false}});const pool=ids.length?ids:M.map((m,i)=>i);let k;do{k=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&k===LM);LM=k;return k}
 const getPlays=()=>{try{return +localStorage.getItem('sh-plays')||0}catch(e){return 0}};
-function lobbyFill(newMon){const got=Y.filter(y=>ZK[y[0]]).length,kill=Y.reduce((a,y)=>a+((ZK[y[0]]&&ZK[y[0]].n)||0),0);
+function lobbyFill(newMon){const got=Yu().filter(y=>ZK[y[0]]).length,kill=Y.reduce((a,y)=>a+((ZK[y[0]]&&ZK[y[0]].n)||0),0);
   let rk=RANKS[0][1];for(const [n,r] of RANKS)if(got>=n)rk=r;
-  $('lRank').textContent=rk;const nk=getNick();$('lNmT').textContent=nk||'名前を決める';$('lNm').classList.toggle('unset',!nk);$('lPlay').textContent=getPlays().toLocaleString();$('lKill').textContent=kill.toLocaleString();$('lZk').textContent=got+'/'+M.length;$('lBest').textContent=getBest().toLocaleString();$('lZbar').style.width=(got/M.length*100)+'%';
+  $('lRank').textContent=rk;const nk=getNick();$('lNmT').textContent=nk||'名前を決める';$('lNm').classList.toggle('unset',!nk);$('lPlay').textContent=getPlays().toLocaleString();$('lKill').textContent=kill.toLocaleString();$('lZk').textContent=got+'/'+M.length;$('lBest').textContent=getBest().toLocaleString();$('lZbar').style.width=(got/M.length*100)+'%';const pc=got/M.length*100;$('lZpct').textContent=(pc>0&&pc<1?pc.toFixed(1):Math.floor(pc))+'%（'+got+'/'+M.length+'）';$('lZkB').textContent='📖 図鑑 '+(pc>0&&pc<1?pc.toFixed(1):Math.floor(pc))+'%';
   $('lSnd').textContent=soundOn?'♪ ON':'♪ OFF';
   if(newMon||LM<0){const k=pickBoss();$('lMon').innerHTML=monSVG(k);$('lName').innerHTML=`${esc(M[k][1])}<small>BOSS　討伐して図鑑に記録しよう</small>`}}
 function showLobby(){$('lobby').hidden=false;lobbyFill(false);bgmScene()}
@@ -3236,10 +3289,20 @@ $('taBtn').addEventListener('click',()=>startGame('ta'));
 $('studyBtn').addEventListener('click',()=>startGame('study'));
 let FOPEN=false;
 function renderFsel(){const el=$('fsel');if(!el)return;const opts=[['all','全部まぜる','#F2C94C'],['gi','消化器','#C0392B'],...FIELDS.map(f=>[f[0],f[2],f[3]])].filter(o=>deckFor(o[0]).length);
-  const cur=opts.find(o=>o[0]===FIELD)||opts[0];el.innerHTML='';
-  const t=document.createElement('button');t.type='button';t.className='ftog';t.style.setProperty('--fc',cur[2]);t.innerHTML=`<small>分野</small><b>${esc(cur[1])}</b><span>${deckFor(cur[0]).length}疾患　${FOPEN?'▲':'▼ 変更'}</span>`;t.onclick=()=>{FOPEN=!FOPEN;renderFsel()};el.appendChild(t);
+  const sel=FIELD==='all'?['all']:FIELD.split('+').filter(x=>opts.some(o=>o[0]===x));
+  const short=n=>n.replace('・リウマチ','').replace('・代謝','');
+  const label=sel.includes('all')?'全部まぜる':sel.length===1?(opts.find(o=>o[0]===sel[0])||opts[0])[1]:sel.length<=2?sel.map(x=>short(opts.find(o=>o[0]===x)[1])).join('・'):sel.length+'分野ミックス';
+  const col=sel.length===1?(opts.find(o=>o[0]===sel[0])||opts[0])[2]:'#F2C94C';
+  el.innerHTML='';
+  const t=document.createElement('button');t.type='button';t.className='ftog';t.style.setProperty('--fc',col);t.innerHTML=`<small>分野</small><b>${esc(label)}</b><span>${deckFor(FIELD).length}疾患　${FOPEN?'▲':'▼ 変更'}</span>`;t.onclick=()=>{FOPEN=!FOPEN;renderFsel()};el.appendChild(t);
   if(!FOPEN)return;const g=document.createElement('div');g.className='fgrid';
-  for(const [id,nm,col] of opts){const b=document.createElement('button');b.type='button';b.className='fchip'+(FIELD===id?' on':'');b.style.setProperty('--fc',col);b.setAttribute('role','radio');b.setAttribute('aria-checked',FIELD===id);b.textContent=nm.replace('・リウマチ','').replace('・代謝','').replace('全部まぜる','全部');b.onclick=()=>{FIELD=id;FOPEN=false;try{localStorage.setItem('sh-field',id)}catch(e){}renderFsel()};g.appendChild(b)}const bk=document.createElement('div');bk.className='fbk';bk.onclick=()=>{FOPEN=false;renderFsel()};el.appendChild(bk);const h=document.createElement('div');h.className='fgh';h.textContent='分野をえらぶ';g.prepend(h);el.appendChild(g)}
+  const save=v=>{FIELD=v;try{localStorage.setItem('sh-field',v)}catch(e){}};
+  for(const [id,nm,c] of opts){const on=sel.includes(id);const b=document.createElement('button');b.type='button';b.className='fchip'+(on?' on':'');b.style.setProperty('--fc',c);b.setAttribute('role','checkbox');b.setAttribute('aria-checked',on);b.textContent=(on?'✓ ':'')+short(nm).replace('全部まぜる','全部');
+    b.onclick=()=>{if(id==='all'){save('all')}else{let cur=sel.filter(x=>x!=='all');cur=cur.includes(id)?cur.filter(x=>x!==id):[...cur,id];save(cur.length?opts.map(o=>o[0]).filter(x=>cur.includes(x)).join('+'):'all')}renderFsel()};g.appendChild(b)}
+  const bk=document.createElement('div');bk.className='fbk';bk.onclick=()=>{FOPEN=false;renderFsel()};el.appendChild(bk);
+  const h=document.createElement('div');h.className='fgh';h.textContent='分野をえらぶ（いくつでも選べます）';g.prepend(h);
+  const ok=document.createElement('button');ok.type='button';ok.className='fok';ok.textContent=`決定（${deckFor(FIELD).length}疾患）`;ok.onclick=()=>{FOPEN=false;renderFsel()};g.appendChild(ok);
+  el.appendChild(g)}
 renderFsel();
 {const b=getBest();if(b)$('bestLine').textContent='タイムアタック自己ベスト '+b.toLocaleString()+'点'}
 function showBest(){const b=getBest();const el=$('taBest');if(el)el.textContent=b?'自己ベスト '+b.toLocaleString()+'点　':'';}showBest();
@@ -3249,7 +3312,7 @@ $('resumeBtn').addEventListener('click',()=>setPause(false));
 $('mission').addEventListener('click',e=>{if(st&&st.paused)return;if(e.target.id==='stopBtn'&&st&&st.running&&st.bonus&&!st.roundOver){sfx('pick');endRound('stop');return}if(e.target.id==='hintBtn'&&st&&st.running){useHint();return}if(e.target.id==='passBtn'&&st&&st.running){if(st.mode==='ta'){st.combo=0;st.last='パスしました。';hurt(10,'');if(st.life>0){nextMission();guide()}return}const cc=cur();if(st.mode==='study'){st.roundOver=true;showReview(shuf(cc[3].slice()).slice(0,cc[2]),0,0,true);return}const yy=Y[yOf(st.m)];const dmg=yBOSS(y)?30:20;st.roundOver=true;monAnim('atk');hurt(dmg,'倒しきれなかった…');if(st.life>0)setTimeout(()=>st.running&&showReview(shuf(cc[3].slice()).slice(0,cc[2]),0,0,true),900);st.combo=0;return;sfx('miss');const c=cur();st.last=`パスした指令：${esc(c[1])}　たとえば ${shuf(c[3].slice()).slice(0,c[2]).map(t=>`<span class="chip">${esc(T[t][1])}</span>`).join('')}`;st.combo=0;nextMission();guide()}});
 $('guide').addEventListener('click',e=>{const yb=e.target.closest('.yi');if(yb)showYakuInfo(+yb.dataset.yi)});
 $('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;if(!soundOn)bgmStop();else if(st&&st.running)bgmStart();try{localStorage.setItem('sh-sound',soundOn?'on':'off')}catch(e){}$('soundBtn').textContent=soundOn?'♪ ON':'♪ OFF';$('soundBtn').setAttribute('aria-pressed',soundOn);if(soundOn){ctx();sfx('pick')}});
-$('zkBtn').addEventListener('click',showZukan);
+$('zkBtn').addEventListener('click',()=>{ZB.from='close';ZB.ch=-1;showZukan()});
 $('helpBtn').addEventListener('click',showHelp);
 $('box').addEventListener('click',e=>{
   const qa=e.target.closest('.qa');if(qa){answer(+qa.dataset.c);return}
@@ -3262,7 +3325,8 @@ $('box').addEventListener('click',e=>{
   if(id==='toQuiz'){if(rkNeedConfirm())return;showQuiz()}
   if(id==='nextQ'){rq++;rq<review.length?showQuiz():showFinal()}
   if(id==='again'){close();startGame()}
-  if(id==='zk2')showZukan();
+  if(id==='zk2'){ZB.from='final';ZB.ch=-1;showZukan();return}
+  if(id==='toLobby'){close();showLobby();return}
   if(id==='toMenu'){close();goMenu()}
 });
 $('ov').addEventListener('click',e=>{if(e.target.id==='ov'){if($('nextM')){close();if(st.running)nextMission();else showEnd()}else close()}});
