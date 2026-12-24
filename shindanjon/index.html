@@ -353,10 +353,87 @@ main{gap:4px !important;padding-top:4px !important}
 .rkr{flex-direction:column;gap:10px}.rkr input{font-size:20px;padding:14px;text-align:center;border-width:2px}
 .rkb{font-size:20px;padding:14px;border-radius:14px;box-shadow:0 4px 0 #6a3a00}
 .rkbox .rkm{font-size:16px}.rkbox .rkl li{font-size:17px;padding:10px 12px}.rkrank{font-size:34px}
+
+/* ロビーを1画面に収める */
+#lobby{height:100dvh;justify-content:space-between;gap:6px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom));overflow-y:auto}
+.llogo{font-size:30px}.llogo rt{font-size:9px}.lsnd{padding:6px 10px;font-size:13px}
+.lprof{padding:6px 10px}.lrank{font-size:14px}.lst{font-size:11px;gap:10px}.lst b{font-size:14px}.lzbar{height:5px;margin-top:4px}
+.lstage{flex:1 1 auto;min-height:0;justify-content:center;padding-top:0}
+.ltag{font-size:11px;padding:1px 12px}
+.lmon{width:auto;height:min(78vw,calc(100dvh - 470px));max-height:330px;min-height:120px;aspect-ratio:140/142;margin-top:-2px}
+.lped{width:min(60vw,260px);height:20px;margin-top:-26px}
+.lname{font-size:19px;margin-top:2px !important}.lname small{font-size:11px}
+.lgo{padding:8px 0 7px;border-radius:16px}.lgo span{font-size:24px}.lgo small{font-size:11px}
+.lrow2{gap:6px}.lsub2{padding:8px 2px;font-size:12px}
+.lrank2,.lins{padding:8px;font-size:14px;border-radius:12px}
+
+.spWrap{position:relative;display:flex;justify-content:center}
+.spCr{width:min(56vw,250px);filter:drop-shadow(0 6px 0 #2a1600) drop-shadow(0 0 26px rgba(255,200,80,.7));animation:spDrop 1s cubic-bezier(.3,1.6,.5,1) both,spCr 2.6s ease-in-out 1s infinite;position:relative;z-index:1}
+@keyframes spDrop{0%{transform:translateY(-120px) scale(.5) rotate(-12deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+.spRays{position:absolute;left:50%;top:50%;width:min(130vw,600px);height:min(130vw,600px);margin:calc(min(130vw,600px)/-2) 0 0 calc(min(130vw,600px)/-2);background:repeating-conic-gradient(rgba(255,210,90,.22) 0 6deg,rgba(255,210,90,0) 6deg 18deg);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 65%);mask-image:radial-gradient(circle,#000 20%,transparent 65%);animation:spRot 14s linear infinite,spFade 1.2s ease .4s both;pointer-events:none}
+@keyframes spRot{to{transform:rotate(360deg)}}@keyframes spFade{from{opacity:0}to{opacity:1}}
+.spSheen{animation:spShn 2.4s ease-in-out 1s infinite}
+@keyframes spShn{0%{transform:translateX(0) skewX(-20deg)}55%,100%{transform:translateX(320px) skewX(-20deg)}}
+.spk{position:absolute;z-index:2;color:#FFF6C8;font-style:normal;text-shadow:0 0 10px #FFD24A,0 0 20px #FFB020;animation:spTw 1.6s ease-in-out infinite;opacity:0}
+.spk.s1{left:-6%;top:12%;font-size:22px;animation-delay:1s}.spk.s2{right:-4%;top:4%;font-size:28px;animation-delay:1.4s}.spk.s3{left:12%;bottom:-6%;font-size:16px;animation-delay:1.9s}.spk.s4{right:10%;bottom:8%;font-size:20px;animation-delay:1.2s}.spk.s5{left:46%;top:-14%;font-size:18px;animation-delay:1.7s}
+@keyframes spTw{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
+
+/* 起動画面：もっと光らせる */
+#splash{transition:opacity .7s ease}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,rgba(255,200,80,.35),rgba(255,140,0,0) 45%);animation:spGlow 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes spGlow{0%,100%{opacity:.55}50%{opacity:1}}
+#splash::after{content:"";position:absolute;inset:0;background:#fff7d6;opacity:0;pointer-events:none}
+#splash.flash::after{animation:spFl .5s ease-out}
+@keyframes spFl{0%{opacity:0}25%{opacity:.95}100%{opacity:0}}
+.spIn{position:relative;z-index:1}
+.spT{animation:spSh 2.2s ease-in-out .3s infinite,spTG 2.4s ease-in-out 1s infinite}
+@keyframes spTG{0%,100%{filter:drop-shadow(0 4px 0 #3a2200) drop-shadow(0 0 12px rgba(255,190,60,.45))}50%{filter:drop-shadow(0 4px 0 #3a2200) drop-shadow(0 0 30px rgba(255,220,120,1)) drop-shadow(0 0 60px rgba(255,160,0,.7))}}
+.spCr{width:min(62vw,280px)}
+.spTap{margin-top:26px;font:900 15px 'M PLUS 1p',sans-serif;letter-spacing:.3em;color:#FFE7A0;text-shadow:0 0 12px rgba(255,200,80,.9);opacity:0;transition:opacity .5s}
+#splash.ready .spTap{opacity:1;animation:spBl 1.2s ease-in-out infinite}
+@keyframes spBl{0%,100%{opacity:1}50%{opacity:.25}}
+.spDust{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 80%,#FFE7A0,transparent),radial-gradient(1.5px 1.5px at 70% 90%,#FFD24A,transparent),radial-gradient(2px 2px at 40% 95%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 85%,#FFE7A0,transparent),radial-gradient(2px 2px at 10% 92%,#FFD24A,transparent),radial-gradient(1.5px 1.5px at 55% 88%,#fff,transparent);background-size:100% 100%;animation:spDu 4s linear infinite;opacity:.9}
+@keyframes spDu{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-70vh);opacity:0}}
+
+.rknote{margin-top:10px;font-size:12.5px;line-height:1.5;color:#ffd9a0;text-align:center}
+.rkcf{margin:8px 0;padding:12px;border-radius:12px;background:#FFF3D0;border:2px solid #E8A800;font-size:14px;line-height:1.55;text-align:center;color:#3a2400}
+.rkcf b{color:#B03020;font-size:15px}.rkcfb{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rkskip{font:900 14px 'M PLUS 1p',sans-serif;padding:10px;border-radius:12px;border:1.5px solid #8a7a6a;background:#fff;color:#5a4a3a}
+.rkhl{animation:rkhl .5s ease-in-out 3}@keyframes rkhl{50%{box-shadow:0 0 0 6px rgba(255,210,74,.9),0 6px 18px rgba(0,0,0,.35)}}
 </style>
 </head>
 <body>
-<div id="splash" aria-label="KING GAMES"><div class="spIn"><svg class="spCr" viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#F2C94C"/><stop offset="1" stop-color="#A8700E"/></linearGradient></defs><path d="M10 70 L4 18 L32 40 L60 6 L88 40 L116 18 L110 70 Z" fill="url(#spG)" stroke="#3a2200" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="68" width="100" height="12" rx="3" fill="url(#spG)" stroke="#3a2200" stroke-width="4"/><circle cx="60" cy="48" r="7" fill="#E0115F" stroke="#3a2200" stroke-width="3"/><circle cx="32" cy="54" r="5" fill="#2a8ad8" stroke="#3a2200" stroke-width="2.5"/><circle cx="88" cy="54" r="5" fill="#2a8ad8" stroke="#3a2200" stroke-width="2.5"/><circle cx="4" cy="16" r="5" fill="url(#spG)" stroke="#3a2200" stroke-width="2.5"/><circle cx="60" cy="5" r="5" fill="url(#spG)" stroke="#3a2200" stroke-width="2.5"/><circle cx="116" cy="16" r="5" fill="url(#spG)" stroke="#3a2200" stroke-width="2.5"/></svg><div class="spT">KING GAMES</div><div class="spL"></div><div class="spP">PRESENTS</div></div></div>
+<div id="splash" aria-label="KING GAMES"><div class="spIn"><div class="spWrap"><div class="spRays"></div><svg class="spCr" viewBox="0 0 200 150" aria-hidden="true"><defs>
+<linearGradient id="cG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFBE0"/><stop offset=".25" stop-color="#FFE07A"/><stop offset=".55" stop-color="#E8A820"/><stop offset=".8" stop-color="#A86A08"/><stop offset="1" stop-color="#6a3c00"/></linearGradient>
+<linearGradient id="cB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF2B0"/><stop offset=".4" stop-color="#F2C24C"/><stop offset="1" stop-color="#8a5404"/></linearGradient>
+<radialGradient id="cV" cx="50%" cy="30%" r="70%"><stop offset="0" stop-color="#d0203a"/><stop offset="1" stop-color="#4a0010"/></radialGradient>
+<radialGradient id="jR" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ff5a7a"/><stop offset="1" stop-color="#8a0020"/></radialGradient>
+<radialGradient id="jB" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#5ab0ff"/><stop offset="1" stop-color="#0a2a7a"/></radialGradient>
+<radialGradient id="jG" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#4ae08a"/><stop offset="1" stop-color="#0a5a2a"/></radialGradient>
+<radialGradient id="jW" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#e8f4ff"/><stop offset="1" stop-color="#8aa0c0"/></radialGradient>
+<linearGradient id="cS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="cClip"><path d="M24 112 L14 40 L56 74 L76 26 L100 60 L124 26 L144 74 L186 40 L176 112 Z"/><rect x="18" y="108" width="164" height="30" rx="6"/></clipPath>
+</defs>
+<path d="M40 104 Q100 60 160 104 L160 112 L40 112 Z" fill="url(#cV)"/>
+<path d="M24 112 L14 40 L56 74 L76 26 L100 60 L124 26 L144 74 L186 40 L176 112 Z" fill="url(#cG)" stroke="#2a1600" stroke-width="4" stroke-linejoin="round"/>
+<path d="M30 104 L22 54 L56 82 L78 40 L100 70 L122 40 L144 82 L178 54 L170 104" fill="none" stroke="#FFF6C8" stroke-width="2" stroke-linejoin="round" opacity=".75"/>
+<path d="M48 104 Q60 86 72 104 M88 104 Q100 82 112 104 M128 104 Q140 86 152 104" fill="none" stroke="#7a4600" stroke-width="2.4"/>
+<path d="M56 74 Q56 92 48 104 M144 74 Q144 92 152 104 M100 60 L100 98" fill="none" stroke="#8a5404" stroke-width="1.6" opacity=".7"/>
+<rect x="18" y="108" width="164" height="30" rx="6" fill="url(#cB)" stroke="#2a1600" stroke-width="4"/>
+<path d="M24 114 L176 114" stroke="#FFF6C8" stroke-width="2" opacity=".8"/><path d="M24 132 L176 132" stroke="#6a3c00" stroke-width="2"/>
+
+<circle cx="14" cy="38" r="8" fill="url(#jW)" stroke="#2a1600" stroke-width="3"/><circle cx="186" cy="38" r="8" fill="url(#jW)" stroke="#2a1600" stroke-width="3"/>
+<circle cx="76" cy="24" r="8" fill="url(#jW)" stroke="#2a1600" stroke-width="3"/><circle cx="124" cy="24" r="8" fill="url(#jW)" stroke="#2a1600" stroke-width="3"/>
+<path d="M100 2 L106 12 L100 22 L94 12 Z" fill="url(#jR)" stroke="#2a1600" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M100 52 L112 66 L100 82 L88 66 Z" fill="url(#jR)" stroke="#2a1600" stroke-width="3" stroke-linejoin="round"/><path d="M100 56 L106 66 L100 64 Z" fill="#fff" opacity=".7"/>
+<ellipse cx="56" cy="90" rx="7" ry="9" fill="url(#jB)" stroke="#2a1600" stroke-width="2.6"/><ellipse cx="144" cy="90" rx="7" ry="9" fill="url(#jB)" stroke="#2a1600" stroke-width="2.6"/>
+<rect x="91" y="114" width="18" height="18" rx="3" transform="rotate(45 100 123)" fill="url(#jR)" stroke="#2a1600" stroke-width="2.6"/>
+<ellipse cx="62" cy="123" rx="9" ry="7" fill="url(#jG)" stroke="#2a1600" stroke-width="2.6"/><ellipse cx="138" cy="123" rx="9" ry="7" fill="url(#jG)" stroke="#2a1600" stroke-width="2.6"/>
+<circle cx="34" cy="123" r="5" fill="url(#jB)" stroke="#2a1600" stroke-width="2"/><circle cx="166" cy="123" r="5" fill="url(#jB)" stroke="#2a1600" stroke-width="2"/>
+<circle cx="80" cy="123" r="3" fill="url(#jW)"/><circle cx="120" cy="123" r="3" fill="url(#jW)"/><circle cx="46" cy="123" r="2.5" fill="url(#jW)"/><circle cx="154" cy="123" r="2.5" fill="url(#jW)"/>
+<g clip-path="url(#cClip)"><rect class="spSheen" x="-60" y="0" width="50" height="150" fill="url(#cS)" transform="skewX(-20)"/></g>
+</svg>
+<i class="spk s1">✦</i><i class="spk s2">✦</i><i class="spk s3">✦</i><i class="spk s4">✧</i><i class="spk s5">✦</i></div><div class="spT">KING GAMES</div><div class="spL"></div><div class="spP">PRESENTS</div><div class="spTap">▶ TAP TO START</div></div><i class="spDust"></i></div>
 <style>
 #splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#2a1a08 0%,#0a0604 55%,#000 100%);transition:opacity .6s ease;cursor:pointer}
 #splash.out{opacity:0;pointer-events:none}
@@ -371,10 +448,12 @@ main{gap:4px !important;padding-top:4px !important}
 .spP{font:900 12px 'M PLUS 1p',sans-serif;letter-spacing:.6em;color:#c9a45a;opacity:0;animation:spP .6s ease .9s forwards}
 @keyframes spP{to{opacity:1}}
 </style>
-<script>(function(){var t0=Date.now(),done=false;function hide(){if(done)return;done=true;var s=document.getElementById('splash');if(!s)return;s.classList.add('out');setTimeout(function(){s.remove()},700)}
-function go(){var w=Math.max(0,2200-(Date.now()-t0));setTimeout(hide,w)}
-document.getElementById('splash').addEventListener('click',function(){if(Date.now()-t0>600)hide()});
-if(document.readyState==='complete')go();else window.addEventListener('load',go);setTimeout(hide,6000)})();</script>
+<script>(function(){var t0=Date.now(),done=false,ready=false,sp=document.getElementById('splash');
+function hide(){if(done)return;done=true;sp.classList.add('flash');setTimeout(function(){sp.classList.add('out')},350);setTimeout(function(){sp.remove()},1100)}
+function arm(){ready=true;sp.classList.add('ready')}
+function go(){setTimeout(arm,Math.max(0,3200-(Date.now()-t0)))}
+sp.addEventListener('click',function(){if(!ready)return;try{window.kingJingle&&window.kingJingle()}catch(e){}hide()});
+if(document.readyState==='complete')go();else window.addEventListener('load',go);setTimeout(arm,7000)})();</script>
 
 <style>
 main{max-width:520px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden}
@@ -524,7 +603,7 @@ canvas{display:block;position:absolute;left:0;right:0;bottom:0;top:var(--monh,11
 <div class="stp"><div class="sic"><span class="mb mbx">×</span></div><b>3. ミスで悪化</b><span>ライフ0で<br>ゲームオーバー</span></div>
 </div>
 <div class="fsel" id="fsel" role="radiogroup" aria-label="分野"></div>
-<button class="paper mbtn" id="startBtn"><span>じっくりモード</span><small><i>時間制限なし　スコアを積み重ねる</i>　<i>連鎖とボーナスタイムで高得点</i>　<i>毎回 解説と復習つき</i></small></button><button class="paper mbtn" id="taBtn"><span>タイムアタック（60秒）</span><small><i id="taBest"></i><i>60秒で何体倒せるか</i>　<i>ミスは−3秒</i>　<i>自己ベストに挑戦</i></small></button><button class="paper mbtn" id="studyBtn"><span>勉強モード</span><small><i>悪魔は動かない</i>　<i>点数・減点・ライフなし</i>　<i>玉をタップするたびに解説</i></small></button><div id="bestLine" style="display:none"></div><div class="brw">📱 <b>ホーム画面に追加するとアプリのように遊べます</b><br>ロビーの「📲 ホーム画面に追加する」ボタンから。<br>音も出るように、マナーモードは解除してね。</div></div>
+<button class="paper mbtn" id="startBtn"><span>じっくりモード</span><small><i>時間制限なし　スコアを積み重ねる</i>　<i>連鎖とボーナスタイムで高得点</i>　<i>毎回 解説と復習つき</i></small></button><button class="paper mbtn" id="taBtn"><span>タイムアタック（60秒）</span><small><i id="taBest"></i><i>60秒で何体倒せるか</i>　<i>ミスは−3秒</i>　<i>自己ベストに挑戦</i></small></button><button class="paper mbtn" id="studyBtn"><span>勉強モード</span><small><i>悪魔は動かない</i>　<i>点数・減点・ライフなし</i>　<i>玉をタップするたびに解説</i></small></button><div id="bestLine" style="display:none"></div></div>
 </div>
 <div class="guide paper" id="guide" aria-live="polite"></div>
 </main>
@@ -2975,7 +3054,7 @@ function showEnd(){
   review=shuf(uniq.slice()).slice(0,3);rq=0;
   const cnt=i=>st.made.filter(x=>x===i).length;
   let rec='';if(st.mode==='ta'){const b=getBest(),sc=Math.round(st.score);if(sc>b){try{localStorage.setItem('sh-best',sc)}catch(e){}rec='<div style="text-align:center"><span class="stamp" style="font-size:18px">自己ベスト更新！</span></div>'}else rec=`<div style="text-align:center">自己ベスト ${b.toLocaleString()}点</div>`;const bl=$('bestLine');bl.textContent='タイムアタック自己ベスト '+Math.max(b,sc).toLocaleString()+'点';setTimeout(showBest,0)}
-  if(st.mode==='ta'){RK.score=Math.round(st.score);RK.field=FIELD;RK.sent=false;rec+=rkBox()}
+  if(st.mode==='ta'){RK.score=Math.round(st.score);RK.field=FIELD;RK.sent=false;RK.skip=false;rec+=rkBox()}
   open(`<div style="text-align:center;font-size:14px">${st.dead?'<span style="color:var(--red);font-weight:900">力尽きた… ゲームオーバー</span>':st.mode==='ta'?'タイムアップ！':deck.length?'おつかれさま':'全'+M.length+'問 おわり！'}</div><div class="big">${st.mode==='study'?new Set(st.made).size+'体 完治':Math.round(st.score).toLocaleString()+'点'}</div>${rec}
 <div style="text-align:center">クリアした指令 ${st.made.length}・最大${st.chainBest||0}連鎖・ミス ${st.miss}回</div>
 ${uniq.length?uniq.map(i=>`<div class="res"><span>${yiBtn(i)}</span><span>${hn(Y[i])}</span></div>`).join(''):'<div style="text-align:center">指令はまだクリアできませんでした。ヒントを見ながらもう一度。</div>'}
@@ -3038,7 +3117,7 @@ function startGame(m){ctx();bgmStart();if(m)mode=m;document.body.classList.toggl
 const RK={api:'https://shindanjon.sotaro-shiraki.workers.dev/',score:0,field:'all',sent:false};
 const fName=f=>{if(f==='all')return '全部まぜる';const x=FIELDS.find(z=>z[0]===f);return x?x[2]:f};
 const getNick=()=>{try{return localStorage.getItem('sh-nick')||''}catch(e){return ''}};
-function rkBox(){return `<div class="rkbox" id="rkbox"><div class="rkt">🏆 ランキングに登録</div><div class="rks">${esc(fName(RK.field))}・タイムアタック<br><b>${RK.score.toLocaleString()}点</b></div><div class="rkr"><input id="rkName" maxlength="10" placeholder="ニックネーム（10文字まで）" value="${esc(getNick())}" autocomplete="off"><button id="rkSend" class="rkb">🏆 ランキングに登録する</button></div><div id="rkMsg" class="rkm"></div></div>`}
+function rkBox(){return `<div class="rkbox" id="rkbox"><div class="rkt">🏆 ランキングに登録</div><div class="rks">${esc(fName(RK.field))}・タイムアタック<br><b>${RK.score.toLocaleString()}点</b></div><div class="rkr"><input id="rkName" maxlength="10" placeholder="ニックネーム（10文字まで）" value="${esc(getNick())}" autocomplete="off"><button id="rkSend" class="rkb">🏆 ランキングに登録する</button></div><div id="rkMsg" class="rkm"></div><div class="rknote">※ランキングに入るのはタイムアタックの点数だけです。このあとの復習クイズの点数は反映されません。</div></div>`}
 function rkRows(list,me){if(!list.length)return '<div class="rkm">まだ誰も登録していません。1位を取るチャンス！</div>';
   return '<ol class="rkl">'+list.map((r,i)=>`<li class="${me&&r.name===me.name&&(me.score<0||r.score===me.score)?'me':''}"><b>${i+1}</b><span>${esc(r.name)}</span><em>${Number(r.score).toLocaleString()}</em></li>`).join('')+'</ol>'}
 async function rkSend(){if(RK.sent)return;const inp=$('rkName'),msg=$('rkMsg');const name=(inp.value||'').trim();if(!name){msg.textContent='ニックネームを入れてね';inp.focus();return}
@@ -3048,7 +3127,7 @@ async function rkSend(){if(RK.sent)return;const inp=$('rkName'),msg=$('rkMsg');c
   try{const r=await fetch(RK.api+'?mode=ta&field='+encodeURIComponent(RK.field),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,score:RK.score})});const d=await r.json();
     if(r.status===429){msg.textContent='登録は1分に1回までです。少し待ってからもう一度';$('rkSend').disabled=false;return}
     if(!r.ok){msg.innerHTML=r.status===403?'ここからは登録できません。<a href="https://kingrendez.github.io/shindanjon/" target="_blank" rel="noopener">公開版</a>で遊ぶと登録できます':'登録できませんでした';$('rkSend').disabled=false;return}
-    RK.sent=true;msg.innerHTML=(d.rank?`<span class="rkrank">${d.rank}位</span> に入りました！`:'登録しました（100位圏外）')+rkRows(d.list.slice(0,10),{name,score:RK.score});
+    RK.sent=true;if($('rkCf'))$('rkCf').remove();msg.innerHTML=(d.rank?`<span class="rkrank">${d.rank}位</span> に入りました！`:'登録しました（100位圏外）')+rkRows(d.list.slice(0,10),{name,score:RK.score});
   }catch(e){msg.textContent='通信できませんでした。電波のいい所でもう一度';$('rkSend').disabled=false}}
 async function showRanking(f){f=f||(FIELD||'all');
   const opts=[['all','全部まぜる'],...FIELDS.map(x=>[x[0],x[2]])].map(([k,n])=>`<option value="${k}"${k===f?' selected':''}>${esc(n)}</option>`).join('');
@@ -3083,6 +3162,22 @@ $('lIns').addEventListener('click',async()=>{ctx();
   if(isIOS)iosGuide();else otherGuide()});
 if(onSite&&'serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 insBtn();
+
+/* 起動ジングル（王の登場ファンファーレ） */
+window.kingJingle=function(){const a=ctx();if(!a||!soundOn)return;
+  const N=n=>440*Math.pow(2,(n-69)/12);
+  [[0,67],[.11,67],[.22,67],[.36,72]].forEach(([t,n])=>{tone(t,.16,N(n),'square',.07);tone(t,.16,N(n-12),'sawtooth',.04)});
+  tone(.52,1.6,N(72),'sawtooth',.06);tone(.52,1.6,N(76),'square',.045);tone(.52,1.6,N(79),'square',.045);tone(.52,1.8,N(84),'triangle',.08);tone(.52,1.8,N(48),'triangle',.16);
+  [0,1,2,3,4,5,6,7].forEach(k=>tone(.6+k*.07,.35,N(84+[0,4,7,12,16,19,24,28][k]),'sine',.05));
+  try{const len=Math.floor(a.sampleRate*1.4),bf=a.createBuffer(1,len,a.sampleRate),d=bf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.2);
+    const src=a.createBufferSource();src.buffer=bf;const f=a.createBiquadFilter();f.type='highpass';f.frequency.value=4500;const g=a.createGain();g.gain.value=.12;src.connect(f).connect(g).connect(a.destination);src.start(a.currentTime+.52)}catch(e){}
+  tone(.52,.5,110,'sine',.35,40)};
+
+function rkNeedConfirm(){if(!st||st.mode!=='ta'||RK.sent||RK.skip||RK.score<=0||!$('rkbox'))return false;
+  if(!$('rkCf')){const b=$('toQuiz');b.insertAdjacentHTML('afterend',`<div class="rkcf" id="rkCf"><b>まだランキングに登録していません</b><br>復習クイズの点数はランキングには反映されません。登録するなら今のうちに！<div class="rkcfb"><button class="rkb" id="rkGo">↑ 先に登録する</button><button class="rkskip" id="rkSkip">登録せずにクイズへ</button></div></div>`)}
+  $('rkCf').scrollIntoView({behavior:'smooth',block:'center'});return true}
+document.addEventListener('click',e=>{if(e.target.id==='rkGo'){$('rkbox').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=$('rkName');if(i)i.focus()},400);$('rkbox').classList.add('rkhl');setTimeout(()=>{const b=$('rkbox');if(b)b.classList.remove('rkhl')},1600)}
+  if(e.target.id==='rkSkip'){RK.skip=true;showQuiz()}});
 /* ロビー */
 const RANKS=[[0,'見習い医学生'],[20,'研修医'],[80,'専攻医'],[180,'指導医'],[300,'伝説の名医']];
 let LM=-1;function pickBoss(){const ids=M.map((m,i)=>i).filter(i=>{try{return BOSS(Y[yOf(i)])}catch(e){return false}});const pool=ids.length?ids:M.map((m,i)=>i);let k;do{k=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&k===LM);LM=k;return k}
@@ -3100,7 +3195,7 @@ $('lNext').addEventListener('click',()=>{ctx();lobbyFill(true)});
 $('lRk').addEventListener('click',()=>{ctx();showRanking()});
 $('lSnd').addEventListener('click',()=>{ctx();$('soundBtn').click();$('lSnd').textContent=soundOn?'♪ ON':'♪ OFF';bgmScene()});
 if($('backL'))$('backL').addEventListener('click',()=>showLobby());
-document.addEventListener('pointerdown',()=>{ctx();bgmScene()},{once:true});
+document.addEventListener('pointerdown',()=>{ctx();if(document.getElementById('splash'))setTimeout(bgmScene,2300);else bgmScene()},{once:true});
 lobbyFill(true);
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ng')&&(!st||!st.ngHold||e.target.closest('#ngres,#ngx')))hideNG()});
 {const gi=M.findIndex(m=>m[1]==='胃癌');if(gi>=0)$('miniDev').innerHTML=monSVG(gi)}
@@ -3132,7 +3227,7 @@ $('box').addEventListener('click',e=>{
   if(id==='nextM'){close();if(st.running)nextMission();else showEnd();return}
   if(id==='endNow'){close();finishGame();return}
   if(id==='close')close();
-  if(id==='toQuiz')showQuiz();
+  if(id==='toQuiz'){if(rkNeedConfirm())return;showQuiz()}
   if(id==='nextQ'){rq++;rq<review.length?showQuiz():showFinal()}
   if(id==='again'){close();startGame()}
   if(id==='zk2')showZukan();
