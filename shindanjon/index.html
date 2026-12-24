@@ -400,6 +400,52 @@ main{gap:4px !important;padding-top:4px !important}
 .rkcf b{color:#B03020;font-size:15px}.rkcfb{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .rkskip{font:900 14px 'M PLUS 1p',sans-serif;padding:10px;border-radius:12px;border:1.5px solid #8a7a6a;background:#fff;color:#5a4a3a}
 .rkhl{animation:rkhl .5s ease-in-out 3}@keyframes rkhl{50%{box-shadow:0 0 0 6px rgba(255,210,74,.9),0 6px 18px rgba(0,0,0,.35)}}
+
+/* 強敵の病名を読みやすく */
+.lname{font-family:'M PLUS 1p',sans-serif !important;font-weight:900;font-size:21px !important;letter-spacing:.04em;-webkit-text-stroke:0 !important;color:#fff;text-shadow:0 2px 0 #3a0010,0 0 10px rgba(255,80,80,.55) !important;background:linear-gradient(180deg,rgba(40,6,16,.88),rgba(20,4,10,.88));border:1.5px solid rgba(255,120,120,.55);border-radius:12px;padding:4px 16px 5px;margin-top:6px !important;line-height:1.3}
+.lname small{margin-top:1px;font-size:11px !important;color:#ffb8b8 !important}
+
+.lph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lnm{font:900 17px 'M PLUS 1p',sans-serif;color:#fff;background:none;border:0;padding:0;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;cursor:pointer}
+.lnm.unset{color:#FFD24A;text-decoration:underline}
+.lph .lrank{font-size:12px !important;background:rgba(255,210,74,.15);border:1px solid rgba(255,210,74,.5);border-radius:20px;padding:1px 10px;white-space:nowrap}
+.nmin{display:block;width:100%;box-sizing:border-box;margin:10px 0;font:900 20px 'M PLUS 1p',sans-serif;text-align:center;padding:12px;border-radius:12px;border:2px solid #8a7a6a}
+
+/* ===== ロイヤルなロビー ===== */
+#lobby{background:radial-gradient(ellipse at 50% 8%,rgba(255,210,120,.28),rgba(0,0,0,0) 38%),radial-gradient(ellipse at 50% 55%,#6a0c22 0%,#3a0614 42%,#14020a 80%,#070105 100%) !important}
+.lbg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23E8B84A' stroke-width='1' opacity='.55'%3E%3Cpath d='M32 6 C40 16 40 24 32 30 C24 24 24 16 32 6Z M32 30 C42 32 48 40 46 50 C40 44 36 40 32 40 C28 40 24 44 18 50 C16 40 22 32 32 30Z M32 40 V58'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='64' cy='0' r='3'/%3E%3Ccircle cx='0' cy='64' r='3'/%3E%3Ccircle cx='64' cy='64' r='3'/%3E%3C/g%3E%3C/svg%3E") 0 0/64px 64px !important;opacity:.16;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 80%) !important;mask-image:radial-gradient(ellipse at 50% 45%,#000 30%,transparent 80%) !important}
+.tch{background:radial-gradient(circle,rgba(255,190,90,.5),rgba(255,120,20,0) 70%) !important}
+.lban{position:absolute !important;top:0;width:13vw !important;max-width:62px;height:clamp(120px,24vh,190px);z-index:0 !important;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6));animation:lbSw 5s ease-in-out infinite;transform-origin:50% 0}
+.lban svg{width:100%;height:100%}.lban.l{left:2.5vw}.lban.r{right:2.5vw;animation-delay:-2.5s}
+@keyframes lbSw{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+.lframe{position:absolute !important;inset:5px;width:auto !important;z-index:0 !important;pointer-events:none;border:2px solid rgba(232,184,74,.65);border-radius:14px;box-shadow:inset 0 0 0 4px rgba(20,2,8,.6),inset 0 0 0 5px rgba(232,184,74,.35),inset 0 0 40px rgba(0,0,0,.6)}
+.lframe::before,.lframe::after{content:"✦";position:absolute;color:#F5C542;font-size:16px;text-shadow:0 0 8px #FFB020}
+.lframe::before{left:6px;bottom:4px}.lframe::after{right:6px;bottom:4px}
+.lchand{position:absolute !important;top:-30px;left:50%;width:220px !important;height:140px;margin-left:-110px;z-index:0 !important;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,rgba(255,236,170,.55),rgba(255,200,90,.15) 45%,rgba(0,0,0,0) 70%);animation:spGlow 3s ease-in-out infinite}
+.lcarpet{position:absolute;left:50%;bottom:30px;width:min(46vw,200px);height:44%;transform:translateX(-50%) perspective(240px) rotateX(48deg);transform-origin:50% 100%;background:linear-gradient(90deg,#E8B84A 0 4%,#8a0a1e 4% 10%,#b0142c 10% 90%,#8a0a1e 90% 96%,#E8B84A 96%);opacity:.85;border-radius:3px;z-index:-1;box-shadow:0 0 30px rgba(0,0,0,.5)}
+.lstage{position:relative}
+.llogo{filter:drop-shadow(0 0 14px rgba(255,200,80,.5))}
+.lprof{background:linear-gradient(180deg,rgba(70,10,30,.92),rgba(30,4,14,.95)) !important;border:2px solid #E8B84A !important;box-shadow:inset 0 0 0 2px rgba(20,2,8,.9),inset 0 0 0 3px rgba(232,184,74,.4),0 6px 18px rgba(0,0,0,.55) !important}
+.lnm::before{content:"👑 ";}
+.ltag{background:linear-gradient(#F5D06A,#C8901A) !important;border:1.5px solid #5a3000 !important;color:#3a1a00 !important;border-radius:4px !important;position:relative;box-shadow:0 3px 0 #5a3000;letter-spacing:.25em}
+.ltag::before,.ltag::after{content:"";position:absolute;top:3px;width:12px;height:100%;background:#A86A08;z-index:-1}
+.ltag::before{left:-9px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,40% 50%)}.ltag::after{right:-9px;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,0 100%)}
+.lname{background:linear-gradient(180deg,rgba(70,8,24,.92),rgba(30,4,12,.92)) !important;border:1.5px solid #E8B84A !important}
+.lgo{border:2.5px solid #4a2400 !important;background:linear-gradient(#FFF0B0,#F5C542 40%,#D8961A 75%,#A86A08) !important;box-shadow:0 5px 0 #4a2400,inset 0 2px 0 rgba(255,255,255,.7),0 0 26px rgba(255,190,60,.6) !important}
+.lgo span::before{content:"👑 ";font-size:.8em}
+.lsub2{background:linear-gradient(#5a0c22,#2a040e) !important;border:1.5px solid #E8B84A !important;color:#FFE7B0 !important;box-shadow:0 3px 0 #14020a,inset 0 1px 0 rgba(255,220,150,.25) !important}
+.lrank2{background:linear-gradient(#FFF6D0,#E8C060 60%,#C8901A) !important;border:2px solid #4a2400 !important}
+.lins{background:linear-gradient(#3a2a6a,#1c1240) !important;border:1.5px solid #E8B84A !important;color:#FFE7B0 !important;box-shadow:0 3px 0 #0a0620 !important}
+.lsnd{border-color:#E8B84A !important;background:rgba(40,4,14,.75) !important}
+
+/* ロゴ文字を潰れにくく */
+.llogo,.lg{font-family:'M PLUS 1p','Hiragino Sans',sans-serif !important;font-weight:900 !important;-webkit-text-stroke:0 !important;letter-spacing:.06em !important;background:linear-gradient(180deg,#FFFBE6 0%,#FFE07A 40%,#E8A820 70%,#B5761C 100%);-webkit-background-clip:text;background-clip:text;color:transparent !important;text-shadow:none !important}
+.llogo{font-size:34px !important;filter:drop-shadow(0 1px 0 #3a1a00) drop-shadow(0 -1px 0 #3a1a00) drop-shadow(1px 0 0 #3a1a00) drop-shadow(-1px 0 0 #3a1a00) drop-shadow(0 3px 0 #5a2a00) drop-shadow(0 0 12px rgba(255,190,60,.55)) !important}
+.lg{font-size:23px !important;filter:drop-shadow(0 1px 0 #2a1200) drop-shadow(1px 0 0 #2a1200) drop-shadow(-1px 0 0 #2a1200) drop-shadow(0 2px 0 #000) drop-shadow(0 0 6px rgba(255,160,40,.45)) !important}
+.llogo rt,.lg rt{-webkit-text-fill-color:#F5C542;color:#F5C542 !important;font-size:10px !important;letter-spacing:.5em !important}
+.lban{top:auto !important;bottom:auto;margin-top:0}
+.lban.l,.lban.r{top:31vh !important;height:clamp(110px,20vh,170px);opacity:.95}
+.lgo span::before{content:none !important}
 </style>
 </head>
 <body>
@@ -465,10 +511,10 @@ h1{margin:0;font-family:'Yusei Magic',sans-serif;font-weight:400;font-size:23px;
 .yc.hit{background:#FFF3C4}
 </style>
 <main><div id="lobby">
-<div class="lbg"><i class="tch l"></i><i class="tch r"></i></div>
+<div class="lbg"><i class="tch l"></i><i class="tch r"></i></div><div class="lban l"><svg viewBox="0 0 60 150" preserveAspectRatio="none"><defs><linearGradient id="bnV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0614"/><stop offset=".5" stop-color="#9a1428"/><stop offset="1" stop-color="#4a0614"/></linearGradient></defs><rect x="2" y="0" width="56" height="6" rx="3" fill="#E8B84A"/><path d="M6 6 H54 V128 L30 146 L6 128 Z" fill="url(#bnV)" stroke="#E8B84A" stroke-width="2.4"/><path d="M11 6 V124 L30 139 L49 124 V6" fill="none" stroke="#E8B84A" stroke-width="1" opacity=".7"/><g transform="translate(30 62)" fill="#F5C542"><path d="M-13 8 L-15 -8 L-7 -1 L0 -12 L7 -1 L15 -8 L13 8 Z"/><rect x="-13" y="10" width="26" height="4" rx="1.5"/><circle cx="-15" cy="-9" r="2.4"/><circle cx="0" cy="-13" r="2.4"/><circle cx="15" cy="-9" r="2.4"/></g><path d="M30 92 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#F5C542" opacity=".8"/></svg></div><div class="lban r"><svg viewBox="0 0 60 150" preserveAspectRatio="none"><defs><linearGradient id="bnV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0614"/><stop offset=".5" stop-color="#9a1428"/><stop offset="1" stop-color="#4a0614"/></linearGradient></defs><rect x="2" y="0" width="56" height="6" rx="3" fill="#E8B84A"/><path d="M6 6 H54 V128 L30 146 L6 128 Z" fill="url(#bnV)" stroke="#E8B84A" stroke-width="2.4"/><path d="M11 6 V124 L30 139 L49 124 V6" fill="none" stroke="#E8B84A" stroke-width="1" opacity=".7"/><g transform="translate(30 62)" fill="#F5C542"><path d="M-13 8 L-15 -8 L-7 -1 L0 -12 L7 -1 L15 -8 L13 8 Z"/><rect x="-13" y="10" width="26" height="4" rx="1.5"/><circle cx="-15" cy="-9" r="2.4"/><circle cx="0" cy="-13" r="2.4"/><circle cx="15" cy="-9" r="2.4"/></g><path d="M30 92 l3 6 6 1 -4.5 4 1 6 -5.5 -3 -5.5 3 1 -6 -4.5 -4 6 -1z" fill="#F5C542" opacity=".8"/></svg></div><div class="lframe"></div><div class="lchand"></div>
 <div class="ltop"><div class="llogo"><ruby>診断<rt>シンダン</rt></ruby>ジョン</div><button class="lsnd" id="lSnd">♪ ON</button></div>
-<div class="lprof"><div class="lrank" id="lRank">見習い</div><div class="lst"><span>討伐<b id="lKill">0</b></span><span>図鑑<b id="lZk">0/390</b></span><span>TAベスト<b id="lBest">0</b></span></div><div class="lzbar"><i id="lZbar"></i></div></div>
-<div class="lstage"><div class="ltag">今日の強敵</div><div class="lmon" id="lMon"></div><div class="lped"></div><div class="lname" id="lName"></div></div>
+<div class="lprof"><div class="lph"><button class="lnm" id="lNm"><span id="lNmT">名前を決める</span> ✎</button><div class="lrank" id="lRank">見習い</div></div><div class="lst"><span>プレイ<b id="lPlay">0</b></span><span>討伐<b id="lKill">0</b></span><span>図鑑<b id="lZk">0/390</b></span><span>TAベスト<b id="lBest">0</b></span></div><div class="lzbar"><i id="lZbar"></i></div></div>
+<div class="lstage"><div class="lcarpet"></div><div class="ltag"><span>今日の強敵</span></div><div class="lmon" id="lMon"></div><div class="lped"></div><div class="lname" id="lName"></div></div>
 <button class="lgo" id="lGo"><span>⚔ 出撃する</span><small>分野とモードを選ぶ</small></button>
 <div class="lrow2"><button class="lsub2" id="lZkB">📖 図鑑</button><button class="lsub2" id="lHelp">❓ 遊び方</button><button class="lsub2" id="lNext">🔄 強敵を変える</button></div><button class="lrank2" id="lRk">🏆 みんなのランキング</button><button class="lins" id="lIns" hidden>📲 ホーム画面に追加する</button>
 </div>
@@ -3088,7 +3134,7 @@ function showHelp(){
 let mode='normal';
 const TA_SEC=60;
 const getBest=()=>{try{return +localStorage.getItem('sh-best')||0}catch(e){return 0}};
-function startGame(m){ctx();bgmStart();if(m)mode=m;document.body.classList.toggle('study',mode==='study');newGame();st.mode=mode;st.best=getBest();st.time=TA_SEC;st.running=true;$('startBox').hidden=true;$('mon').hidden=false;$('timer').hidden=mode!=='ta';nextMission();guide();hud()}
+function startGame(m){try{localStorage.setItem('sh-plays',(+localStorage.getItem('sh-plays')||0)+1)}catch(e){}ctx();bgmStart();if(m)mode=m;document.body.classList.toggle('study',mode==='study');newGame();st.mode=mode;st.best=getBest();st.time=TA_SEC;st.running=true;$('startBox').hidden=true;$('mon').hidden=false;$('timer').hidden=mode!=='ta';nextMission();guide();hud()}
 
 
 
@@ -3157,12 +3203,18 @@ function rkNeedConfirm(){if(!st||st.mode!=='ta'||RK.sent||RK.skip||RK.score<=0||
   $('rkCf').scrollIntoView({behavior:'smooth',block:'center'});return true}
 document.addEventListener('click',e=>{if(e.target.id==='rkGo'){$('rkbox').scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=$('rkName');if(i)i.focus()},400);$('rkbox').classList.add('rkhl');setTimeout(()=>{const b=$('rkbox');if(b)b.classList.remove('rkhl')},1600)}
   if(e.target.id==='rkSkip'){RK.skip=true;showQuiz()}});
+
+function nameEdit(){open(`<div class="big" style="font-size:24px">👤 あなたの名前</div><div style="text-align:center;font-size:13px;color:#6a5a7a">ロビーに表示され、ランキングの登録にも使われます（10文字まで）</div><input id="nmIn" class="nmin" maxlength="10" placeholder="ニックネーム" value="${esc(getNick())}" autocomplete="off"><button class="cbtn paper" id="nmSave">決定</button><button class="cbtn paper ghost" id="close">やめる</button>`);setTimeout(()=>{const i=$('nmIn');if(i)i.focus()},100)}
+function nameSave(){const v=($('nmIn').value||'').replace(/[\u0000-\u001f<>&"']/g,'').trim().slice(0,10);try{if(v)localStorage.setItem('sh-nick',v);else localStorage.removeItem('sh-nick')}catch(e){}$('ov').hidden=true;lobbyFill(false)}
+document.addEventListener('click',e=>{if(e.target.id==='nmSave')nameSave()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nmIn'){e.preventDefault();nameSave()}});
 /* ロビー */
 const RANKS=[[0,'見習い医学生'],[20,'研修医'],[80,'専攻医'],[180,'指導医'],[300,'伝説の名医']];
 let LM=-1;function pickBoss(){const ids=M.map((m,i)=>i).filter(i=>{try{return BOSS(Y[yOf(i)])}catch(e){return false}});const pool=ids.length?ids:M.map((m,i)=>i);let k;do{k=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&k===LM);LM=k;return k}
+const getPlays=()=>{try{return +localStorage.getItem('sh-plays')||0}catch(e){return 0}};
 function lobbyFill(newMon){const got=Y.filter(y=>ZK[y[0]]).length,kill=Y.reduce((a,y)=>a+((ZK[y[0]]&&ZK[y[0]].n)||0),0);
   let rk=RANKS[0][1];for(const [n,r] of RANKS)if(got>=n)rk=r;
-  $('lRank').textContent='ランク：'+rk;$('lKill').textContent=kill.toLocaleString();$('lZk').textContent=got+'/'+M.length;$('lBest').textContent=getBest().toLocaleString();$('lZbar').style.width=(got/M.length*100)+'%';
+  $('lRank').textContent=rk;const nk=getNick();$('lNmT').textContent=nk||'名前を決める';$('lNm').classList.toggle('unset',!nk);$('lPlay').textContent=getPlays().toLocaleString();$('lKill').textContent=kill.toLocaleString();$('lZk').textContent=got+'/'+M.length;$('lBest').textContent=getBest().toLocaleString();$('lZbar').style.width=(got/M.length*100)+'%';
   $('lSnd').textContent=soundOn?'♪ ON':'♪ OFF';
   if(newMon||LM<0){const k=pickBoss();$('lMon').innerHTML=monSVG(k);$('lName').innerHTML=`${esc(M[k][1])}<small>BOSS　討伐して図鑑に記録しよう</small>`}}
 function showLobby(){$('lobby').hidden=false;lobbyFill(false);bgmScene()}
@@ -3172,6 +3224,7 @@ $('lZkB').addEventListener('click',()=>{ctx();$('zkBtn').click()});
 $('lHelp').addEventListener('click',()=>{ctx();$('helpBtn').click()});
 $('lNext').addEventListener('click',()=>{ctx();lobbyFill(true)});
 $('lRk').addEventListener('click',()=>{ctx();showRanking()});
+$('lNm').addEventListener('click',()=>{ctx();nameEdit()});
 $('lSnd').addEventListener('click',()=>{ctx();$('soundBtn').click();$('lSnd').textContent=soundOn?'♪ ON':'♪ OFF';bgmScene()});
 if($('backL'))$('backL').addEventListener('click',()=>showLobby());
 document.addEventListener('pointerdown',()=>{ctx();if(document.getElementById('splash'))setTimeout(bgmScene,2300);else bgmScene()},{once:true});
