@@ -452,7 +452,7 @@ main{gap:4px !important;padding-top:4px !important}
 .zpage{min-height:min(62vh,470px);background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 18px),linear-gradient(#FBF4E2,#F1E6C8);border-radius:2px 8px 8px 2px;padding:12px 12px 14px;box-shadow:inset -3px 0 0 #e2d4b0,inset -6px 0 0 #efe3c4;transform-origin:0 50%}
 .zfl{animation:zfl .35s ease-out}.zfr{animation:zfr .35s ease-out}
 @keyframes zfl{0%{transform:rotateY(-70deg);opacity:.3}100%{transform:none;opacity:1}}
-@keyframes zfr{0%{transform:rotateY(40deg);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes zfr{0%{transform-origin:100% 50%;transform:rotateY(70deg);opacity:.3}100%{transform-origin:100% 50%;transform:none;opacity:1}}
 .zcover{text-align:center;padding:8px 4px 10px;border-bottom:2px double #C8901A;margin-bottom:10px}
 .zct{font-family:'Dela Gothic One',sans-serif;font-size:30px;color:#7a1a12;letter-spacing:.15em}
 .zcs{font:900 10px 'M PLUS 1p',sans-serif;letter-spacing:.35em;color:#A8700E;margin:2px 0 8px}
@@ -3160,7 +3160,7 @@ function zkChapters(){const G={u:'消化器（上部消化管）',l:'消化器�
 const ZPER=8;
 function showZukan(){
   const CH=zkChapters(),YY=Yu(),got=YY.filter(y=>ZK[y[0]]).length,qok=YY.filter(y=>ZK[y[0]]&&ZK[y[0]].q).length;
-  const anim=ZB.dir>0?' zfl':ZB.dir<0?' zfr':'';ZB.dir=0;
+  const anim=ZB.dir>0?' zfr':ZB.dir<0?' zfl':'';ZB.dir=0;
   let page;
   if(ZB.ch<0){
     page=`<div class="zcover"><div class="zct">疾患図鑑</div><div class="zcs">DIAGNOSIS ENCYCLOPEDIA</div><div class="zcp"><b>${got}</b> / ${YY.length}疾患　クイズ正解 ${qok}</div><div class="bar"><i style="width:${Math.round(got/YY.length*100)}%"></i></div></div>
