@@ -349,6 +349,26 @@ main{gap:4px !important;padding-top:4px !important}
 </style>
 </head>
 <body>
+<div id="splash" aria-label="KING GAMES"><div class="spIn"><svg class="spCr" viewBox="0 0 120 84" aria-hidden="true"><defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".45" stop-color="#F2C94C"/><stop offset="1" stop-color="#A8700E"/></linearGradient></defs><path d="M10 70 L4 18 L32 40 L60 6 L88 40 L116 18 L110 70 Z" fill="url(#spG)" stroke="#3a2200" stroke-width="4" stroke-linejoin="round"/><rect x="10" y="68" width="100" height="12" rx="3" fill="url(#spG)" stroke="#3a2200" stroke-width="4"/><circle cx="60" cy="48" r="7" fill="#E0115F" stroke="#3a2200" stroke-width="3"/><circle cx="32" cy="54" r="5" fill="#2a8ad8" stroke="#3a2200" stroke-width="2.5"/><circle cx="88" cy="54" r="5" fill="#2a8ad8" stroke="#3a2200" stroke-width="2.5"/><circle cx="4" cy="16" r="5" fill="url(#spG)" stroke="#3a2200" stroke-width="2.5"/><circle cx="60" cy="5" r="5" fill="url(#spG)" stroke="#3a2200" stroke-width="2.5"/><circle cx="116" cy="16" r="5" fill="url(#spG)" stroke="#3a2200" stroke-width="2.5"/></svg><div class="spT">KING GAMES</div><div class="spL"></div><div class="spP">PRESENTS</div></div></div>
+<style>
+#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,#2a1a08 0%,#0a0604 55%,#000 100%);transition:opacity .6s ease;cursor:pointer}
+#splash.out{opacity:0;pointer-events:none}
+.spIn{display:flex;flex-direction:column;align-items:center;animation:spIn 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes spIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.spCr{width:min(34vw,150px);filter:drop-shadow(0 0 18px rgba(255,200,80,.55));animation:spCr 2.4s ease-in-out infinite}
+@keyframes spCr{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.spT{margin-top:14px;font-family:'Dela Gothic One','Hiragino Sans',sans-serif;font-size:min(9.6vw,50px);letter-spacing:.04em;line-height:1;white-space:nowrap;background:linear-gradient(100deg,#A8700E 0%,#F2C94C 35%,#FFFBE6 50%,#F2C94C 65%,#A8700E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(60,34,0,.6);animation:spSh 2.2s ease-in-out .3s infinite;filter:drop-shadow(0 4px 0 #3a2200) drop-shadow(0 0 16px rgba(255,190,60,.45))}
+@keyframes spSh{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.spL{width:0;height:2px;margin:12px 0 8px;background:linear-gradient(90deg,transparent,#F2C94C,transparent);animation:spL .9s ease-out .5s forwards}
+@keyframes spL{to{width:min(70vw,320px)}}
+.spP{font:900 12px 'M PLUS 1p',sans-serif;letter-spacing:.6em;color:#c9a45a;opacity:0;animation:spP .6s ease .9s forwards}
+@keyframes spP{to{opacity:1}}
+</style>
+<script>(function(){var t0=Date.now(),done=false;function hide(){if(done)return;done=true;var s=document.getElementById('splash');if(!s)return;s.classList.add('out');setTimeout(function(){s.remove()},700)}
+function go(){var w=Math.max(0,2200-(Date.now()-t0));setTimeout(hide,w)}
+document.getElementById('splash').addEventListener('click',function(){if(Date.now()-t0>600)hide()});
+if(document.readyState==='complete')go();else window.addEventListener('load',go);setTimeout(hide,6000)})();</script>
+
 <style>
 main{max-width:520px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden}
 main>*{flex:none}
