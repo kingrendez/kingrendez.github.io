@@ -339,6 +339,13 @@ main{gap:4px !important;padding-top:4px !important}
 .rkbox .rkl li{background:rgba(255,255,255,.08);color:#fff}.rkbox .rkm{color:#f0e6ff}.rkbox .rkl li.me{background:rgba(255,200,60,.28)}
 .rksel{display:block;margin:8px auto;font:700 15px 'M PLUS 1p',sans-serif;padding:6px 10px;border-radius:10px}
 .lrank2{font:900 15px 'M PLUS 1p',sans-serif;color:#3a1a00;background:linear-gradient(#FFF0B0,#E8B84A);border:2px solid #6a3a00;border-radius:14px;padding:10px;box-shadow:0 3px 0 #4a2a00}
+
+.lins{font:900 15px 'M PLUS 1p',sans-serif;color:#fff;background:linear-gradient(#4a7ad0,#2a4a9a);border:2px solid #0f1f4a;border-radius:14px;padding:10px;box-shadow:0 3px 0 #0a1430}
+.lins[hidden]{display:none}
+.a2s{position:relative;margin:8px 0;padding:10px 12px 10px 44px;border-radius:12px;background:rgba(0,0,0,.05);font-size:14.5px;line-height:1.6;text-align:left}
+.a2s small{color:#7a6a8a}.a2n{position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:#E8A800;color:#fff;font:900 14px/24px 'M PLUS 1p',sans-serif;text-align:center}
+.a2i{display:inline-flex;align-items:center;gap:2px;padding:0 6px;border-radius:6px;background:#2a6ad8;color:#fff;font-weight:900;vertical-align:middle}
+.a2arrow{text-align:center;font-size:30px;color:#2a6ad8;animation:a2b 1s ease-in-out infinite}@keyframes a2b{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 </style>
 </head>
 <body>
@@ -378,7 +385,7 @@ h1{margin:0;font-family:'Yusei Magic',sans-serif;font-weight:400;font-size:23px;
 <div class="lprof"><div class="lrank" id="lRank">見習い</div><div class="lst"><span>討伐<b id="lKill">0</b></span><span>図鑑<b id="lZk">0/390</b></span><span>TAベスト<b id="lBest">0</b></span></div><div class="lzbar"><i id="lZbar"></i></div></div>
 <div class="lstage"><div class="ltag">今日の強敵</div><div class="lmon" id="lMon"></div><div class="lped"></div><div class="lname" id="lName"></div></div>
 <button class="lgo" id="lGo"><span>⚔ 出撃する</span><small>分野とモードを選ぶ</small></button>
-<div class="lrow2"><button class="lsub2" id="lZkB">📖 図鑑</button><button class="lsub2" id="lHelp">❓ 遊び方</button><button class="lsub2" id="lNext">🔄 強敵を変える</button></div><button class="lrank2" id="lRk">🏆 みんなのランキング</button>
+<div class="lrow2"><button class="lsub2" id="lZkB">📖 図鑑</button><button class="lsub2" id="lHelp">❓ 遊び方</button><button class="lsub2" id="lNext">🔄 強敵を変える</button></div><button class="lrank2" id="lRk">🏆 みんなのランキング</button><button class="lins" id="lIns" hidden>📲 ホーム画面に追加する</button>
 </div>
 
 <header class="top">
@@ -490,7 +497,7 @@ canvas{display:block;position:absolute;left:0;right:0;bottom:0;top:var(--monh,11
 <div class="stp"><div class="sic"><span class="mb mbx">×</span></div><b>3. ミスで悪化</b><span>ライフ0で<br>ゲームオーバー</span></div>
 </div>
 <div class="fsel" id="fsel" role="radiogroup" aria-label="分野"></div>
-<button class="paper mbtn" id="startBtn"><span>じっくりモード</span><small><i>時間制限なし　スコアを積み重ねる</i>　<i>連鎖とボーナスタイムで高得点</i>　<i>毎回 解説と復習つき</i></small></button><button class="paper mbtn" id="taBtn"><span>タイムアタック（60秒）</span><small><i id="taBest"></i><i>60秒で何体倒せるか</i>　<i>ミスは−3秒</i>　<i>自己ベストに挑戦</i></small></button><button class="paper mbtn" id="studyBtn"><span>勉強モード</span><small><i>悪魔は動かない</i>　<i>点数・減点・ライフなし</i>　<i>玉をタップするたびに解説</i></small></button><div id="bestLine" style="display:none"></div><div class="brw">📱 <b>ホーム画面に追加するとアプリのように遊べます</b><br>Safari：共有ボタン →「ホーム画面に追加」<br>Chrome：メニュー →「ホーム画面に追加」<br>音も出るように、マナーモードは解除してね。</div></div>
+<button class="paper mbtn" id="startBtn"><span>じっくりモード</span><small><i>時間制限なし　スコアを積み重ねる</i>　<i>連鎖とボーナスタイムで高得点</i>　<i>毎回 解説と復習つき</i></small></button><button class="paper mbtn" id="taBtn"><span>タイムアタック（60秒）</span><small><i id="taBest"></i><i>60秒で何体倒せるか</i>　<i>ミスは−3秒</i>　<i>自己ベストに挑戦</i></small></button><button class="paper mbtn" id="studyBtn"><span>勉強モード</span><small><i>悪魔は動かない</i>　<i>点数・減点・ライフなし</i>　<i>玉をタップするたびに解説</i></small></button><div id="bestLine" style="display:none"></div><div class="brw">📱 <b>ホーム画面に追加するとアプリのように遊べます</b><br>ロビーの「📲 ホーム画面に追加する」ボタンから。<br>音も出るように、マナーモードは解除してね。</div></div>
 </div>
 <div class="guide paper" id="guide" aria-live="polite"></div>
 </main>
@@ -3024,6 +3031,31 @@ async function showRanking(f){f=f||(FIELD||'all');
   catch(e){const el=$('rkList');if(el)el.textContent='通信できませんでした'}}
 document.addEventListener('click',e=>{if(e.target.id==='rkSend')rkSend()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rkName'){e.preventDefault();rkSend()}});
+
+/* ホーム画面に追加 */
+let A2HS=null;
+const isStandalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const onSite=/github\.io$/.test(location.hostname);
+const UA=navigator.userAgent||'';
+const isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const inApp=/Line\/|Instagram|FBAN|FBAV|Twitter|MicroMessenger/i.test(UA);
+function insBtn(){const b=$('lIns');if(!b)return;b.hidden=!onSite||isStandalone()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();A2HS=e;insBtn()});
+window.addEventListener('appinstalled',()=>{A2HS=null;insBtn()});
+function iosGuide(){
+  open(`<div class="big" style="font-size:24px">📲 ホーム画面に追加</div>
+${inApp?`<div class="a2s"><b>いまはアプリの中のブラウザで開いています。</b><br>右上の「…」などから<b>「Safariで開く」</b>を選んで、Safariで開き直してください。</div>`:''}
+<div class="a2s"><span class="a2n">1</span>画面の下にある <span class="a2i">共有ボタン <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v12M7 8l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span> を押す<br><small>見えないときは、画面を少し下にスクロールするか、アドレス欄の「…」から</small></div>
+<div class="a2s"><span class="a2n">2</span>出てきたメニューを上にずらして<br><b>「ホーム画面に追加」</b>を押す</div>
+<div class="a2s"><span class="a2n">3</span>右上の<b>「追加」</b>を押すと完成！<br>悪魔のアイコンから全画面で遊べます</div>
+<div class="a2arrow">⬇</div>
+<button class="cbtn paper" id="close">わかった</button>`)}
+function otherGuide(){open(`<div class="big" style="font-size:24px">📲 ホーム画面に追加</div><div class="a2s">ブラウザのメニュー（︙ や …）を開いて<br><b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>を選んでください。</div><button class="cbtn paper" id="close">わかった</button>`)}
+$('lIns').addEventListener('click',async()=>{ctx();
+  if(A2HS){A2HS.prompt();try{await A2HS.userChoice}catch(e){}A2HS=null;insBtn();return}
+  if(isIOS)iosGuide();else otherGuide()});
+if(onSite&&'serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+insBtn();
 /* ロビー */
 const RANKS=[[0,'見習い医学生'],[20,'研修医'],[80,'専攻医'],[180,'指導医'],[300,'伝説の名医']];
 let LM=-1;function pickBoss(){const ids=M.map((m,i)=>i).filter(i=>{try{return BOSS(Y[yOf(i)])}catch(e){return false}});const pool=ids.length?ids:M.map((m,i)=>i);let k;do{k=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&k===LM);LM=k;return k}
