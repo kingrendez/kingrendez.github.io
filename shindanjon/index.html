@@ -325,6 +325,20 @@ main{gap:4px !important;padding-top:4px !important}
 @keyframes lgoP{0%,100%{box-shadow:0 6px 0 #6a3a00,0 0 18px rgba(255,190,60,.4)}50%{box-shadow:0 6px 0 #6a3a00,0 0 34px rgba(255,200,80,.85)}}
 .lrow2{display:flex;gap:8px}.lsub2{flex:1;font:900 13px 'M PLUS 1p',sans-serif;color:#FFE7B0;background:linear-gradient(#3a2850,#1c1228);border:1.5px solid rgba(255,210,74,.5);border-radius:12px;padding:10px 4px;box-shadow:0 3px 0 #0a0610}
 .start .backL,.backL{font:900 12px 'M PLUS 1p',sans-serif !important;color:#FFE7B0 !important;background:rgba(0,0,0,.45) !important;border:1px solid rgba(255,210,74,.5) !important;border-radius:10px !important;padding:5px 12px !important;align-self:flex-start;margin-left:5%;width:auto !important;height:auto !important;min-height:0 !important;box-shadow:none !important;letter-spacing:0 !important}
+
+.rkbox{margin:10px 0;padding:10px 12px;border-radius:12px;background:linear-gradient(180deg,#2a1a40,#170f22);border:1.5px solid rgba(255,210,74,.6);color:#fff}
+.rkt{font-family:'Dela Gothic One',sans-serif;font-size:16px;color:#FFD24A}.rks{font-size:12px;color:#cdbfe0;margin:2px 0 6px}
+.rkr{display:flex;gap:6px}.rkr input{flex:1;font:700 16px 'M PLUS 1p',sans-serif;padding:8px 10px;border-radius:10px;border:1.5px solid #6a5a8a;background:#0f0a16;color:#fff}
+.rkb{font:900 15px 'M PLUS 1p',sans-serif;padding:8px 16px;border-radius:10px;border:2px solid #5a2a00;background:linear-gradient(#FFE58A,#F2B233);color:#3a1a00}.rkb:disabled{opacity:.5}
+.rkm{font-size:13px;margin-top:6px;text-align:center}.rkm a{color:#FFD24A}
+.rkrank{font-family:'Dela Gothic One',sans-serif;font-size:24px;color:#FFD24A}
+.rkl{list-style:none;margin:8px 0 0;padding:0;text-align:left}.rkl li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.06);margin-bottom:4px;font-weight:700}
+.rkl li b{width:2em;text-align:center;font-family:'Dela Gothic One',sans-serif}.rkl li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkl li em{font-style:normal;font-family:'Dela Gothic One',sans-serif}
+.rkl li:nth-child(1) b{color:#D4A000}.rkl li:nth-child(2) b{color:#8a96a8}.rkl li:nth-child(3) b{color:#B5651D}
+.rkl li.me{background:rgba(255,200,60,.35);outline:2px solid #E8A800}
+.rkbox .rkl li{background:rgba(255,255,255,.08);color:#fff}.rkbox .rkm{color:#f0e6ff}.rkbox .rkl li.me{background:rgba(255,200,60,.28)}
+.rksel{display:block;margin:8px auto;font:700 15px 'M PLUS 1p',sans-serif;padding:6px 10px;border-radius:10px}
+.lrank2{font:900 15px 'M PLUS 1p',sans-serif;color:#3a1a00;background:linear-gradient(#FFF0B0,#E8B84A);border:2px solid #6a3a00;border-radius:14px;padding:10px;box-shadow:0 3px 0 #4a2a00}
 </style>
 </head>
 <body>
@@ -364,7 +378,7 @@ h1{margin:0;font-family:'Yusei Magic',sans-serif;font-weight:400;font-size:23px;
 <div class="lprof"><div class="lrank" id="lRank">見習い</div><div class="lst"><span>討伐<b id="lKill">0</b></span><span>図鑑<b id="lZk">0/390</b></span><span>TAベスト<b id="lBest">0</b></span></div><div class="lzbar"><i id="lZbar"></i></div></div>
 <div class="lstage"><div class="ltag">今日の強敵</div><div class="lmon" id="lMon"></div><div class="lped"></div><div class="lname" id="lName"></div></div>
 <button class="lgo" id="lGo"><span>⚔ 出撃する</span><small>分野とモードを選ぶ</small></button>
-<div class="lrow2"><button class="lsub2" id="lZkB">📖 図鑑</button><button class="lsub2" id="lHelp">❓ 遊び方</button><button class="lsub2" id="lNext">🔄 強敵を変える</button></div>
+<div class="lrow2"><button class="lsub2" id="lZkB">📖 図鑑</button><button class="lsub2" id="lHelp">❓ 遊び方</button><button class="lsub2" id="lNext">🔄 強敵を変える</button></div><button class="lrank2" id="lRk">🏆 みんなのランキング</button>
 </div>
 
 <header class="top">
@@ -2927,6 +2941,7 @@ function showEnd(){
   review=shuf(uniq.slice()).slice(0,3);rq=0;
   const cnt=i=>st.made.filter(x=>x===i).length;
   let rec='';if(st.mode==='ta'){const b=getBest(),sc=Math.round(st.score);if(sc>b){try{localStorage.setItem('sh-best',sc)}catch(e){}rec='<div style="text-align:center"><span class="stamp" style="font-size:18px">自己ベスト更新！</span></div>'}else rec=`<div style="text-align:center">自己ベスト ${b.toLocaleString()}点</div>`;const bl=$('bestLine');bl.textContent='タイムアタック自己ベスト '+Math.max(b,sc).toLocaleString()+'点';setTimeout(showBest,0)}
+  if(st.mode==='ta'){RK.score=Math.round(st.score);RK.field=FIELD;RK.sent=false;rec+=rkBox()}
   open(`<div style="text-align:center;font-size:14px">${st.dead?'<span style="color:var(--red);font-weight:900">力尽きた… ゲームオーバー</span>':st.mode==='ta'?'タイムアップ！':deck.length?'おつかれさま':'全'+M.length+'問 おわり！'}</div><div class="big">${st.mode==='study'?new Set(st.made).size+'体 完治':Math.round(st.score).toLocaleString()+'点'}</div>${rec}
 <div style="text-align:center">クリアした指令 ${st.made.length}・最大${st.chainBest||0}連鎖・ミス ${st.miss}回</div>
 ${uniq.length?uniq.map(i=>`<div class="res"><span>${yiBtn(i)}</span><span>${hn(Y[i])}</span></div>`).join(''):'<div style="text-align:center">指令はまだクリアできませんでした。ヒントを見ながらもう一度。</div>'}
@@ -2984,6 +2999,31 @@ const getBest=()=>{try{return +localStorage.getItem('sh-best')||0}catch(e){retur
 function startGame(m){ctx();bgmStart();if(m)mode=m;document.body.classList.toggle('study',mode==='study');newGame();st.mode=mode;st.best=getBest();st.time=TA_SEC;st.running=true;$('startBox').hidden=true;$('mon').hidden=false;$('timer').hidden=mode!=='ta';nextMission();guide();hud()}
 
 
+
+/* みんなのランキング（タイムアタック） */
+const RK={api:'https://shindanjon.sotaro-shiraki.workers.dev/',score:0,field:'all',sent:false};
+const fName=f=>{if(f==='all')return '全部まぜる';const x=FIELDS.find(z=>z[0]===f);return x?x[2]:f};
+const getNick=()=>{try{return localStorage.getItem('sh-nick')||''}catch(e){return ''}};
+function rkBox(){return `<div class="rkbox" id="rkbox"><div class="rkt">🏆 みんなのランキングに登録</div><div class="rks">${esc(fName(RK.field))}・タイムアタック　${RK.score.toLocaleString()}点</div><div class="rkr"><input id="rkName" maxlength="10" placeholder="ニックネーム（10文字まで）" value="${esc(getNick())}" autocomplete="off"><button id="rkSend" class="rkb">登録</button></div><div id="rkMsg" class="rkm"></div></div>`}
+function rkRows(list,me){if(!list.length)return '<div class="rkm">まだ誰も登録していません。1位を取るチャンス！</div>';
+  return '<ol class="rkl">'+list.map((r,i)=>`<li class="${me&&r.name===me.name&&(me.score<0||r.score===me.score)?'me':''}"><b>${i+1}</b><span>${esc(r.name)}</span><em>${Number(r.score).toLocaleString()}</em></li>`).join('')+'</ol>'}
+async function rkSend(){if(RK.sent)return;const inp=$('rkName'),msg=$('rkMsg');const name=(inp.value||'').trim();if(!name){msg.textContent='ニックネームを入れてね';inp.focus();return}
+  if(RK.score<=0){msg.textContent='0点は登録できません';return}
+  try{localStorage.setItem('sh-nick',name)}catch(e){}
+  $('rkSend').disabled=true;msg.textContent='登録中…';
+  try{const r=await fetch(RK.api+'?mode=ta&field='+encodeURIComponent(RK.field),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,score:RK.score})});const d=await r.json();
+    if(r.status===429){msg.textContent='登録は1分に1回までです。少し待ってからもう一度';$('rkSend').disabled=false;return}
+    if(!r.ok){msg.innerHTML=r.status===403?'ここからは登録できません。<a href="https://kingrendez.github.io/shindanjon/" target="_blank" rel="noopener">公開版</a>で遊ぶと登録できます':'登録できませんでした';$('rkSend').disabled=false;return}
+    RK.sent=true;msg.innerHTML=(d.rank?`<span class="rkrank">${d.rank}位</span> に入りました！`:'登録しました（100位圏外）')+rkRows(d.list.slice(0,10),{name,score:RK.score});
+  }catch(e){msg.textContent='通信できませんでした。電波のいい所でもう一度';$('rkSend').disabled=false}}
+async function showRanking(f){f=f||(FIELD||'all');
+  const opts=[['all','全部まぜる'],...FIELDS.map(x=>[x[0],x[2]])].map(([k,n])=>`<option value="${k}"${k===f?' selected':''}>${esc(n)}</option>`).join('');
+  open(`<div class="big" style="font-size:26px">🏆 ランキング</div><div class="rks" style="text-align:center;color:#6a5a7a">タイムアタック（60秒）の上位50人</div><select id="rkSel" class="rksel">${opts}</select><div id="rkList" class="rkm">読み込み中…</div><button class="cbtn paper" id="close">閉じる</button>`);
+  $('rkSel').addEventListener('change',e=>showRanking(e.target.value));
+  try{const r=await fetch(RK.api+'?mode=ta&field='+encodeURIComponent(f));const d=await r.json();const el=$('rkList');if(el)el.innerHTML=rkRows(d.list||[],{name:getNick(),score:-1}).replace(/class=""/g,'')}
+  catch(e){const el=$('rkList');if(el)el.textContent='通信できませんでした'}}
+document.addEventListener('click',e=>{if(e.target.id==='rkSend')rkSend()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='rkName'){e.preventDefault();rkSend()}});
 /* ロビー */
 const RANKS=[[0,'見習い医学生'],[20,'研修医'],[80,'専攻医'],[180,'指導医'],[300,'伝説の名医']];
 let LM=-1;function pickBoss(){const ids=M.map((m,i)=>i).filter(i=>{try{return BOSS(Y[yOf(i)])}catch(e){return false}});const pool=ids.length?ids:M.map((m,i)=>i);let k;do{k=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&k===LM);LM=k;return k}
@@ -2998,6 +3038,7 @@ $('lGo').addEventListener('click',()=>{ctx();sfx&&sfx('tap');hideLobby()});
 $('lZkB').addEventListener('click',()=>{ctx();$('zkBtn').click()});
 $('lHelp').addEventListener('click',()=>{ctx();$('helpBtn').click()});
 $('lNext').addEventListener('click',()=>{ctx();lobbyFill(true)});
+$('lRk').addEventListener('click',()=>{ctx();showRanking()});
 $('lSnd').addEventListener('click',()=>{ctx();$('soundBtn').click();$('lSnd').textContent=soundOn?'♪ ON':'♪ OFF';bgmScene()});
 if($('backL'))$('backL').addEventListener('click',()=>showLobby());
 document.addEventListener('pointerdown',()=>{ctx();bgmScene()},{once:true});
